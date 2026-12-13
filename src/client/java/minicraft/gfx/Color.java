@@ -28,7 +28,7 @@ public class Color {
 	public static final int TRANSPARENT = Color.get(0, 0);
 	public static final int WHITE = Color.get(1, 255);
 	public static final int GRAY = Color.get(1, 153);
-	public static final int DARK_GRAY = Color.get(1, 51);
+	public static final int DARK_GRAY = Color.get(1, 81);
 	public static final int BLACK = Color.get(1, 0);
 	public static final int RED = Color.get(1, 198, 44, 44);
 	public static final int GREEN = Color.get(1, 77, 212, 77);

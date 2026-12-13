@@ -3,6 +3,7 @@ package minicraft.screen;
 import minicraft.core.Game;
 import minicraft.core.io.InputHandler;
 import minicraft.core.io.Sound;
+import minicraft.gfx.Color;
 import minicraft.gfx.Screen;
 import minicraft.screen.entry.ArrayEntry;
 import org.jetbrains.annotations.Nullable;
@@ -109,7 +110,7 @@ public class Display {
 	// Sub-classes can do extra rendering here; this renders each menu that should be rendered, in the order of the array, such that the currently selected menu is rendered last, so it appears on top (if they even overlap in the first place).
 	public void render(Screen screen) {
 		if (clearScreen)
-			screen.clear(0);
+			screen.clear(Color.get(255,32,60,61));
 		else if (setParent && parent != null) {
 			parent.render(screen); // Renders the parent display as background.
 		}

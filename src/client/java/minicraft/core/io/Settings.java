@@ -15,9 +15,10 @@ public final class Settings {
 
 	static {
 		options.put("fps", new RangeEntry("minicraft.settings.fps", 10, 300, getDefaultRefreshRate())); // Has to check if the game is running in a headless mode. If it doesn't set the fps to 60
-		options.put("diff", new ArrayEntry<>("minicraft.settings.difficulty", "minicraft.settings.difficulty.easy", "minicraft.settings.difficulty.normal", "minicraft.settings.difficulty.hard"));
+		// TODO: Add a new difficulty called "Winter Edition" and replace hard with it.
+		options.put("diff", new ArrayEntry<>("minicraft.settings.difficulty", "minicraft.settings.difficulty.hard"));
 		options.get("diff").setSelection(1);
-		options.put("mode", new ArrayEntry<>("minicraft.settings.mode", "minicraft.settings.mode.survival", "minicraft.settings.mode.creative", "minicraft.settings.mode.hardcore", "minicraft.settings.mode.score"));
+		options.put("mode", new ArrayEntry<>("minicraft.settings.mode", "minicraft.settings.mode.hardcore", "minicraft.settings.mode.survival", "minicraft.settings.mode.creative", "minicraft.settings.mode.score"));
 
 		options.put("scoretime", new ArrayEntry<>("minicraft.settings.scoretime", 10, 20, 40, 60, 120));
 		options.get("scoretime").setValueVisibility(10, false);
@@ -29,7 +30,7 @@ public final class Settings {
 		options.put("hwa", new BooleanEntry("minicraft.settings.opengl_hwa", !FileHandler.OS.contains("windows")));
 
 		options.put("size", new ArrayEntry<>("minicraft.settings.size", 128, 256, 512));
-		options.put("theme", new ArrayEntry<>("minicraft.settings.theme", "minicraft.settings.theme.normal", "minicraft.settings.theme.forest", "minicraft.settings.theme.desert", "minicraft.settings.theme.plain", "minicraft.settings.theme.hell"));
+		options.put("theme", new ArrayEntry<>("minicraft.settings.theme", "minicraft.settings.theme.normal"));
 		options.put("type", new ArrayEntry<>("minicraft.settings.type", "minicraft.settings.type.island", "minicraft.settings.type.box", "minicraft.settings.type.mountain", "minicraft.settings.type.irregular"));
 
 		// TODO localize these labels

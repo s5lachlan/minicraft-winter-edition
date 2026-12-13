@@ -166,6 +166,9 @@ public abstract class Tile {
 	/** Whether the tile connects to fluid tile in appearance. */
 	public boolean connectsToFluid(Level level, int x, int y) { return false; }
 
+	/** Whether the tile connects to the ice tile in appearance. */
+	public boolean connectsToIce(Level level, int x, int y) { return false; }
+
 	/**
 	 * @deprecated This should be planned to be removed as this method is not ideally used.
 	 * 	The current only usage is in {@link Level#setTile(int, int, String)}.

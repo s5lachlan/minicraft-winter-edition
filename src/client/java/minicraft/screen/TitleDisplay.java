@@ -97,7 +97,7 @@ public class TitleDisplay extends Display {
 			} else if (latestVersion.releaseName.length() > 0) {
 				menus[0].updateEntry(0, new StringEntry("minicraft.displays.title.display.latest_already", Color.DARK_GRAY, true));
 			} else {
-				menus[0].updateEntry(0, new StringEntry("minicraft.displays.title.display.cannot_check", Color.RED, true));
+				menus[0].updateEntry(0, new StringEntry("minicraft.displays.title.display.cannot_check", Color.DARK_GRAY, true));
 			}
 		}
 	}
@@ -143,7 +143,7 @@ public class TitleDisplay extends Display {
 
 		Font.drawCentered(splashes[rand], screen, (Screen.h / 2) - 44, splashColor);
 
-		Font.draw(Localization.getLocalized("minicraft.displays.title.display.version", Game.VERSION), screen, 1, 1, Color.get(1, 51));
+		Font.draw("Winter " + Localization.getLocalized("minicraft.displays.title.display.version", Game.VERSION), screen, 1, 1, Color.DARK_GRAY);
 
 
 		String upString = Localization.getLocalized("minicraft.displays.title.display.help.0", Game.input.getMapping("cursor-up"), Game.input.getMapping("cursor-down"));

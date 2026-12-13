@@ -145,7 +145,6 @@ public class LevelGen {
 					count[result.getTile(x, y).id & 0xffff]++;
 
 			if (count[Tiles.get("rock").id & 0xffff] < 100) continue;
-			if (count[Tiles.get("sand").id & 0xffff] < 100) continue;
 			if (count[Tiles.get("grass").id & 0xffff] < 100) continue;
 			if (count[Tiles.get("tree").id & 0xffff] < 100) continue;
 
@@ -254,10 +253,7 @@ public class LevelGen {
 					case "minicraft.settings.type.island":
 
 						if (val < -0.5) {
-							if (Settings.get("Theme").equals("minicraft.settings.theme.hell"))
-								map.setTile(x, y, Tiles.get("lava"), 0);
-							else
-								map.setTile(x, y, Tiles.get("water"), 0);
+							map.setTile(x, y, Tiles.get("ice"), 0);
 						} else if (val > 0.5 && mval < -1.5) {
 							map.setTile(x, y, Tiles.get("rock"), 0);
 						} else {
@@ -268,11 +264,7 @@ public class LevelGen {
 					case "minicraft.settings.type.box":
 
 						if (val < -1.5) {
-							if (Settings.get("Theme").equals("minicraft.settings.theme.hell")) {
-								map.setTile(x, y, Tiles.get("lava"), 0);
-							} else {
-								map.setTile(x, y, Tiles.get("water"), 0);
-							}
+							map.setTile(x, y, Tiles.get("ice"), 0);
 						} else if (val > 0.5 && mval < -1.5) {
 							map.setTile(x, y, Tiles.get("rock"), 0);
 						} else {
@@ -285,11 +277,7 @@ public class LevelGen {
 						if (val < -0.4) {
 							map.setTile(x, y, Tiles.get("grass"), 0);
 						} else if (val > 0.5 && mval < -1.5) {
-							if (Settings.get("Theme").equals("minicraft.settings.theme.hell")) {
-								map.setTile(x, y, Tiles.get("lava"), 0);
-							} else {
-								map.setTile(x, y, Tiles.get("water"), 0);
-							}
+							map.setTile(x, y, Tiles.get("ice"), 0);
 						} else {
 							map.setTile(x, y, Tiles.get("rock"), 0);
 						}
@@ -297,12 +285,7 @@ public class LevelGen {
 
 					case "minicraft.settings.type.irregular":
 						if (val < -0.5 && mval < -0.5) {
-							if (Settings.get("Theme").equals("minicraft.settings.theme.hell")) {
-								map.setTile(x, y, Tiles.get("lava"), 0);
-							}
-							if (!Settings.get("Theme").equals("minicraft.settings.theme.hell")) {
-								map.setTile(x, y, Tiles.get("water"), 0);
-							}
+							map.setTile(x, y, Tiles.get("ice"), 0);
 						} else if (val > 0.5 && mval < -1.5) {
 							map.setTile(x, y, Tiles.get("rock"), 0);
 						} else {
@@ -313,67 +296,6 @@ public class LevelGen {
 			}
 		}
 
-		if (Settings.get("Theme").equals("minicraft.settings.theme.desert")) {
-
-			for (int i = 0; i < w * h / 200; i++) {
-				int xs = random.nextInt(w);
-				int ys = random.nextInt(h);
-				for (int k = 0; k < 10; k++) {
-					int x = xs + random.nextInt(21) - 10;
-					int y = ys + random.nextInt(21) - 10;
-					for (int j = 0; j < 100; j++) {
-						int xo = x + random.nextInt(5) - random.nextInt(5);
-						int yo = y + random.nextInt(5) - random.nextInt(5);
-						for (int yy = yo - 1; yy <= yo + 1; yy++)
-							for (int xx = xo - 1; xx <= xo + 1; xx++)
-								if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-									if (map.getTile(xx, yy) == Tiles.get("grass")) {
-										map.setTile(xx, yy, Tiles.get("sand"), 0);
-									}
-								}
-					}
-				}
-			}
-		}
-
-		if (!Settings.get("Theme").equals("minicraft.settings.theme.desert")) {
-
-			for (int i = 0; i < w * h / 2800; i++) {
-				int xs = random.nextInt(w);
-				int ys = random.nextInt(h);
-				for (int k = 0; k < 10; k++) {
-					int x = xs + random.nextInt(21) - 10;
-					int y = ys + random.nextInt(21) - 10;
-					for (int j = 0; j < 100; j++) {
-						int xo = x + random.nextInt(5) - random.nextInt(5);
-						int yo = y + random.nextInt(5) - random.nextInt(5);
-						for (int yy = yo - 1; yy <= yo + 1; yy++)
-							for (int xx = xo - 1; xx <= xo + 1; xx++)
-								if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-									if (map.getTile(xx, yy) == Tiles.get("grass")) {
-										map.setTile(xx, yy, Tiles.get("sand"), 0);
-									}
-								}
-					}
-				}
-			}
-		}
-
-		if (Settings.get("Theme").equals("minicraft.settings.theme.forest")) {
-			for (int i = 0; i < w * h / 200; i++) {
-				int x = random.nextInt(w);
-				int y = random.nextInt(h);
-				for (int j = 0; j < 200; j++) {
-					int xx = x + random.nextInt(15) - random.nextInt(15);
-					int yy = y + random.nextInt(15) - random.nextInt(15);
-					if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-						if (map.getTile(xx, yy) == Tiles.get("grass")) {
-							map.setTile(xx, yy, Tiles.get("tree"), 0);
-						}
-					}
-				}
-			}
-		}
 		if (!Settings.get("Theme").equals("minicraft.settings.theme.forest") && !Settings.get("Theme").equals("minicraft.settings.theme.plain")) {
 			for (int i = 0; i < w * h / 1200; i++) {
 				int x = random.nextInt(w);
@@ -390,21 +312,6 @@ public class LevelGen {
 			}
 		}
 
-		if (Settings.get("Theme").equals("minicraft.settings.theme.plain")) {
-			for (int i = 0; i < w * h / 2800; i++) {
-				int x = random.nextInt(w);
-				int y = random.nextInt(h);
-				for (int j = 0; j < 200; j++) {
-					int xx = x + random.nextInt(15) - random.nextInt(15);
-					int yy = y + random.nextInt(15) - random.nextInt(15);
-					if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-						if (map.getTile(xx, yy) == Tiles.get("grass")) {
-							map.setTile(xx, yy, Tiles.get("tree"), 0);
-						}
-					}
-				}
-			}
-		}
 		if (!Settings.get("Theme").equals("minicraft.settings.theme.plain")) {
 			for (int i = 0; i < w * h / 400; i++) {
 				int x = random.nextInt(w);
@@ -432,16 +339,6 @@ public class LevelGen {
 					if (map.getTile(xx, yy) == Tiles.get("grass")) {
 						map.setTile(xx, yy, Tiles.get("flower"), col + random.nextInt(3)); // Data determines what the flower is
 					}
-				}
-			}
-		}
-
-		for (int i = 0; i < w * h / 100; i++) {
-			int xx = random.nextInt(w);
-			int yy = random.nextInt(h);
-			if (xx < w && yy < h) {
-				if (map.getTile(xx, yy) == Tiles.get("sand")) {
-					map.setTile(xx, yy, Tiles.get("cactus"), 0);
 				}
 			}
 		}
@@ -591,7 +488,7 @@ public class LevelGen {
 				if (val > -1 && wval < -1 + (depth) / 2.0 * 3) {
 					if (depth == 3) map.setTile(x, y, Tiles.get("lava"), 0);
 					else if (depth == 1) map.setTile(x, y, Tiles.get("dirt"), 0);
-					else map.setTile(x, y, Tiles.get("water"), 0);
+					else map.setTile(x, y, Tiles.get("ice"), 0);
 
 				} else if (val > -2 && (mval < -1.7 || nval < -1.4)) {
 					map.setTile(x, y, Tiles.get("dirt"), 0);
@@ -797,6 +694,7 @@ public class LevelGen {
 					int i = x + y * w;
 
 					if (map.getTile(x, y) == Tiles.get("water")) pixels[i] = 0x000080;
+					if (map.getTile(x, y) == Tiles.get("ice")) pixels[i] = 0x000080;
 					if (map.getTile(x, y) == Tiles.get("iron Ore")) pixels[i] = 0x000080;
 					if (map.getTile(x, y) == Tiles.get("gold Ore")) pixels[i] = 0x000080;
 					if (map.getTile(x, y) == Tiles.get("gem Ore")) pixels[i] = 0x000080;
