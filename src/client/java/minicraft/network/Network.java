@@ -39,7 +39,12 @@ public class Network extends Game {
 					Logging.NETWORK.error("Response body: " + response.getBody());
 					latestVersion = new VersionInfo(VERSION, "", "");
 				} else {
-					latestVersion = new VersionInfo(new JSONObject(response.getBody().getArray().getJSONObject(0).toString()));
+					// Added this because there's currently no releases on GitHub so it's going to error out for now.
+					if (response.getBody().getArray() != null && !response.getBody().getArray().isEmpty()) {
+						latestVersion = new VersionInfo(new JSONObject(response.getBody().getArray().getJSONObject(0).toString()));
+					} else {
+						latestVersion = new VersionInfo(VERSION, "", "");
+					}
 				}
 			} catch (UnirestException e) {
 				e.printStackTrace();

@@ -4,6 +4,9 @@ run/
 # Compiled class file
 *.class
 
+# annoying krita files
+*~
+
 # Backup file
 *.java~
 
