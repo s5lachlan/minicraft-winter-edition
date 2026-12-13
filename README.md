@@ -1,6 +1,6 @@
 # Minicraft+ Winter Edition
 
-![Minicraft+](https://user-images.githubusercontent.com/37084190/138313821-75ac3112-7044-45c1-bdbb-d89f2333c2c0.png)
+![Minicraft+](minicraft-winter-edition-logo.png)
 
 Minicraft+ Winter Edition is a modification of Minicraft+ Revived, with the goal of making the game feel colder and more harsh. The base of this project is Minicraft+ which is an overhaul mod of Minicraft, a game made by Markus Persson, better known as **Notch** in the Ludum Dare 22 contest.
 
@@ -12,10 +12,16 @@ version, or older versions.
 ## Roadmap
 
 - [ ] Winter ambience
-- [ ] Snow instead of grass
-- [ ] Snow effect
+- [X] Snow instead of grass
+- [X] Snowy trees
+- [X] Winter-styled enemies
+- [ ] Snowing effect
+- [ ] Redo repository media to match Winter theme
 - [ ] Temperature bar that decreases if you aren't near a campfire or source of warmth and other temperature mechanics
-- [ ] Winter-styled enemies
+- [ ] Remove world themes
+- [ ] Add ice that can be melted or mined into water
+- [ ] Custom Logo
+- [ ] Fix sound with OpenAL
 
 ## System Prerequisites
 
