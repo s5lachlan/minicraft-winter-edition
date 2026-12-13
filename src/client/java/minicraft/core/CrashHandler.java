@@ -4,7 +4,6 @@ import kong.unirest.Empty;
 import kong.unirest.HttpResponse;
 import minicraft.core.CrashHandler.ErrorInfo.ErrorType;
 import minicraft.core.io.ClipboardHandler;
-import minicraft.network.Analytics;
 import minicraft.util.Logging;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,17 +46,6 @@ public class CrashHandler {
 		PrintWriter printer = new PrintWriter(string);
 		throwable.printStackTrace(printer);
 
-		Future<HttpResponse<Empty>> ping = Analytics.Crashes.ping();
-
-		// Ensure ping finishes before program closes.
-		if (GraphicsEnvironment.isHeadless() && ping != null) {
-			try {
-				ping.get();
-			} catch (Exception ignored) {
-			}
-			return;
-		}
-
 		Logging.CRASHHANDLER.error("Crash: " + info.type.name + ": " + info.title + (info.message != null ? ": " + info.message : ""));
 
 		JDialog dialog = new JDialog(Initializer.frame, "Crash: " + info.type.name, true); // Displays the error type.
@@ -96,13 +84,6 @@ public class CrashHandler {
 		dialog.setVisible(true); // Shows the dialog.
 		dialog.dispose();
 
-		// Ensure ping finishes before program closes.
-		if (ping != null) {
-			try {
-				ping.get();
-			} catch (Exception ignored) {
-			}
-		}
 
 		// Exits the program when the dialog closes.
 		Logging.CRASHHANDLER.error("Application closes due to the crash.");
@@ -128,17 +109,6 @@ public class CrashHandler {
 		StringWriter string = new StringWriter();
 		PrintWriter printer = new PrintWriter(string);
 		throwable.printStackTrace(printer);
-
-		Future<HttpResponse<Empty>> ping = Analytics.Crashes.ping();
-
-		// Ensure ping finishes before program closes.
-		if (GraphicsEnvironment.isHeadless() && ping != null) {
-			try {
-				ping.get();
-			} catch (Exception ignored) {
-			}
-			return;
-		}
 
 		Logging.CRASHHANDLER.error(info.type.name + ": " + info.title + (info.message != null ? ": " + info.message : ""));
 
@@ -171,7 +141,6 @@ public class CrashHandler {
 		// Add all components to the dialog.
 		gridPanel.setBorder(BorderFactory.createEmptyBorder(3, 0, 3, 0));
 		dialog.getContentPane().add(gridPanel, BorderLayout.NORTH);
-		dialog.getContentPane().add(getErrorPanel(info, getErrorScrollPane(string.toString()), dialog, string.toString(), handling, ping));
 
 		dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE); // Disables the close button.
 		dialog.pack();

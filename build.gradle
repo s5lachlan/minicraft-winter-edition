@@ -41,7 +41,7 @@ project(":common") {
 }
 
 project(":client") {
-    archivesBaseName = "minicraft-plus"
+    archivesBaseName = "minicraft-winter-edition"
 
     repositories {
         maven { url "https://plugins.gradle.org/m2/" }
@@ -66,7 +66,7 @@ project(":client") {
 
 project(":server") {
 
-    archivesBaseName = "minicraft-plus-server"
+    archivesBaseName = "minicraft-winter-edition-server"
 
     dependencies {
         implementation project(":common")
@@ -102,19 +102,6 @@ jar {
     from files(sourceSets.main.output.classesDirs)
     from files(sourceSets.main.output.resourcesDir)
     from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
-}
-
-publishing {
-	repositories {
-		maven {
-			name = "GitHubPackages"
-			url = "https://maven.pkg.github.com/MinicraftPlus/minicraft-plus-revived"
-			credentials {
-				username = System.getenv("GITHUB_ACTOR")
-				password = System.getenv("GITHUB_TOKEN")
-			}
-		}
-	}
 }
 
 // Don't override if we're building a tar package.

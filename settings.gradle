@@ -1,4 +1,4 @@
-rootProject.name = "minicraft-plus"
+rootProject.name = "minicraft-winter-edition"
 
 include "common"
 include "client"

@@ -15,7 +15,6 @@ import minicraft.gfx.Ellipsis.SequentialEllipsis;
 import minicraft.gfx.Font;
 import minicraft.gfx.FontStyle;
 import minicraft.gfx.Screen;
-import minicraft.network.Analytics;
 import minicraft.util.Logging;
 
 /**
@@ -127,7 +126,7 @@ public class MultiplayerDisplay extends Display {
 	}
 
 	private void fetchName(String uuid) {
-		Analytics.LoginAttempt.ping();
+
 		/// HTTP REQUEST - ATTEMPT TO SEND UUID TO SERVER AND UPDATE USERNAME
 		HttpResponse<JsonNode> response = null;
 
@@ -150,7 +149,7 @@ public class MultiplayerDisplay extends Display {
 				case "success":
 					Logging.NETWORK.debug("Successfully received username from playminicraft server.");
 					savedUsername = json.getString("name");
-					Analytics.LoginSuccess.ping();
+
 					break;
 			}
 		} else

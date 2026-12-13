@@ -33,7 +33,7 @@ public class Network extends Game {
 		new Thread(() -> {
 			Logging.NETWORK.debug("Fetching release list from GitHub..."); // Fetch the latest version from GitHub
 			try {
-				HttpResponse<JsonNode> response = Unirest.get("https://api.github.com/repos/chrisj42/minicraft-plus-revived/releases").asJson();
+				HttpResponse<JsonNode> response = Unirest.get("https://api.github.com/repos/s5lachlan/minicraft-winter-edition/releases").asJson();
 				if (response.getStatus() != 200) {
 					Logging.NETWORK.error("Version request returned status code " + response.getStatus() + ": " + response.getStatusText());
 					Logging.NETWORK.error("Response body: " + response.getBody());
