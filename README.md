@@ -9,19 +9,37 @@ My primary inspirations for creating this mod are Don't Starve and a game on the
 Check the [releases](https://github.com/s5lachlan/minicraft-winter-edition/releases) page to download the latest
 version, or older versions.
 
+## The cold harsh winter is here
+
+Ever since the Air Wizard was defeated, the lands were peaceful, until one of his relatives took his place. Now the whole world is frozen over, and a new adventure awaits.
+
 ## Roadmap
 
 - [ ] Winter ambience
 - [X] Snow instead of grass
 - [X] Snowy trees
 - [X] Winter-styled enemies
-- [ ] Snowing effect
-- [ ] Redo repository media to match Winter theme
+- [X] Add ice that can be mined into water
+- [X] Water freezes back into ice
+- [X] Disable acorns, trees are now no longer renewable, break them wisely
+- [ ] Add pebbles on the ground instead of flowers, kill all the flowers because they can't even survive here
+- [ ] Add sticks on the ground for you to pick up
+- [ ] Create pebble adze which allows you to hit stuff like your hand normally would, and then make your hand do 0 dmg by default
+- [ ] Add polar bears which are a food source that fights back if you attack it
+- [ ] Remove passive mobs like cows and pigs that wouldn't survive in this climate
+- [ ] Make farming impossible due to the climate
+- [ ] Stepping on ice lowers your temperature greatly
+- [ ] Swimming in water lowers your temperature greatly
+- [ ] Add campfires that help warm you up and turn ice and snow into water
+- [ ] Add a thirst meter and add the ability to dig up snow and turn it into water or drink water from a wooden cup, etc
+- [ ] Add/edit books to explain what's going on, e.g Antidious becomes a survival log about the harsh cold
+- [ ] Convert the air wizard into the ice wizard. Have the story be that the Ice Wizard has frozen the entire world, killing most life and making survival a pain
 - [ ] Temperature bar that decreases if you aren't near a campfire or source of warmth and other temperature mechanics
-- [ ] Remove world themes
-- [ ] Add ice that can be melted or mined into water
-- [ ] Custom Logo
-- [ ] Fix sound with OpenAL
+- [ ] Snowing overlay effect
+- [X] Redo repository media to match Winter theme
+- [X] Remove world themes
+- [ ] Custom Logo utilizing the original font
+- [ ] Fix sound with OpenAL, miniaudi0 or some other way
 
 ## System Prerequisites
 

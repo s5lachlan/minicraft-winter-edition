@@ -39,6 +39,11 @@ public class WaterTile extends Tile {
 		if (random.nextBoolean()) xn += random.nextInt(2) * 2 - 1;
 		else yn += random.nextInt(2) * 2 - 1;
 
+		// Freeze water over time
+		if (random.nextInt(100) == 0) {
+			level.setTile(xt, yt, Tiles.get("ice"));
+		}
+
 		if (level.getTile(xn, yn) instanceof HoleTile) {
 			level.setTile(xn, yn, this);
 		}

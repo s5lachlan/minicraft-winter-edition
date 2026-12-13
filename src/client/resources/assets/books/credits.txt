@@ -1,7 +1,8 @@
 Original game by Markus Persson.
+Winter edition by s5lachlan.
 
-Project Maintainers:
+Minicraft+ Project Maintainers:
 David.b, Dillyg10, Chris J, afyber, Makkkkus, and Litorom1.
 
-Special contributors:
+Minicraft+ Special contributors:
 A.L.I.C.E, Christoffer Holmesland, El-Virus, Litorom1, TheBigEye, PelletsstarPL and Ben Forge.

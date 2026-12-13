@@ -694,7 +694,7 @@ public class LevelGen {
 					int i = x + y * w;
 
 					if (map.getTile(x, y) == Tiles.get("water")) pixels[i] = 0x000080;
-					if (map.getTile(x, y) == Tiles.get("ice")) pixels[i] = 0x000080;
+					if (map.getTile(x, y) == Tiles.get("ice")) pixels[i] = 0xdfffff;
 					if (map.getTile(x, y) == Tiles.get("iron Ore")) pixels[i] = 0x000080;
 					if (map.getTile(x, y) == Tiles.get("gold Ore")) pixels[i] = 0x000080;
 					if (map.getTile(x, y) == Tiles.get("gem Ore")) pixels[i] = 0x000080;
