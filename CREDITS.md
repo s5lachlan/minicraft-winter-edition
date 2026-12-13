@@ -2,6 +2,10 @@
 
 Original game by Markus "Notch" Persson.
 
+Minicraft Winter Edition by s5lachlan.
+
+# Minicraft+ Revived credits:
+
 ### Former maintainers
 
 * David.b
