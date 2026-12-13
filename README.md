@@ -1,67 +1,36 @@
-[![Nightly build](https://github.com/MinicraftPlus/minicraft-plus-revived/actions/workflows/autobuild.yml/badge.svg?branch=main)](https://github.com/MinicraftPlus/minicraft-plus-revived/actions/workflows/autobuild.yml)
-[![CodeQL](https://github.com/MinicraftPlus/minicraft-plus-revived/actions/workflows/codeql-analysis.yml/badge.svg?branch=main)](https://github.com/MinicraftPlus/minicraft-plus-revived/actions/workflows/codeql-analysis.yml)
-
-# Minicraft+
+# Minicraft+ Winter Edition
 
 ![Minicraft+](https://user-images.githubusercontent.com/37084190/138313821-75ac3112-7044-45c1-bdbb-d89f2333c2c0.png)
 
-Minicraft+ is an overhaul mod of Minicraft, a game made by Markus "Notch" Persson in the Ludum Dare 22 contest. To learn
-more about Minicraft take a look at [our website](https://minicraftplus.github.io/), talk to the community at
-our [Discord](https://discord.me/minicraft), or check out
-our [wiki.gg Wiki](https://minicraft.wiki.gg/wiki/).
+Minicraft+ Winter Edition is a modification of Minicraft+ Revived, with the goal of making the game feel colder and more harsh. The base of this project is Minicraft+ which is an overhaul mod of Minicraft, a game made by Markus Persson, better known as **Notch** in the Ludum Dare 22 contest.
 
-Check the [releases](https://github.com/minicraftplus/minicraft-plus-revived/releases) page to download the latest
+My primary inspirations for creating this mod are Don't Starve and a game on the Minecraft Diamondfire server called "The Northern Reaches" which was a game about surviving in the cold harsh winter.
+
+Check the [releases](https://github.com/s5lachlan/minicraft-winter-edition/releases) page to download the latest
 version, or older versions.
 
-## Major features
+## Roadmap
 
-* Four new gamemodes
-    * Creative
-    * Hardcore
-    * Score
-    * Survival
-* Saving and loading
-* Multiplayer mode and an account system (Now supported
-  by [El-Virus](https://www.github.com/ElVir-Software/minicraft-plus-online))
-* More mobs
-* Personal crafting menu
-* Beds
-* Mob spawners with loot
-* Ruined structures with loot
-* An expanded storyline
-* Key binding customization
-* Tutorials
-* Achievements
-* Resource packs
-* Better rendering
-* Skins
-* Quests
-* Support for several languages
-* and many, many more!
+- [ ] Winter ambience
+- [ ] Snow instead of grass
+- [ ] Snow effect
+- [ ] Temperature bar that decreases if you aren't near a campfire or source of warmth and other temperature mechanics
+- [ ] Winter-styled enemies
 
 ## System Prerequisites
 
-Our game only supports Windows, MacOS and Linux. Furthermore, newer platform versions are required for controllers.
+The game only supports Windows, MacOS and Linux. Furthermore, newer platform versions are required for controllers.
 
 For Java, you may check out [system requirements for Java](https://www.java.com/en/download/help/sysreq.html).
 
-## Current goals and ideas
-
-Take a look at the [ideas](ideas/) folder or
-the [issues](https://github.com/minicraftplus/minicraft-plus-revived/issues) page.
-
 ## Getting the game and run the game
 
-Head over [releases](https://github.com/minicraftplus/minicraft-plus-revived/releases) and find the latest version of
-Minicraft+.
-There, you can find an file called `minicraft_plus.jar`. Click the file, and after you have downloaded the file, you
+Head over [releases](https://github.com/s5lachlan/minicraft-winter-edition/releases) and find the latest version of
+Minicraft+ Winter Edition.
+There, you can find an file called `minicraft_winter_plus.jar`. Click the file, and after you have downloaded the file, you
 must double-click the file in downloads folder to open it.
 You must first confirm that you have [Java](https://www.java.com/en/download/) (at least version 8) installed on your
 computer.
-
-## Localization
-
-This project is running with an external localization platform called Lokalise. You can now [head over Lokalise to contribute localization](https://app.lokalise.com/public/42925017655336d50b3007.03067253/)!
 
 ## How to build/run in development
 
