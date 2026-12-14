@@ -12,6 +12,7 @@ import minicraft.entity.Direction;
 import minicraft.entity.Entity;
 import minicraft.entity.ItemEntity;
 import minicraft.entity.ItemHolder;
+import minicraft.entity.Snowball;
 import minicraft.entity.furniture.Bed;
 import minicraft.entity.furniture.DeathChest;
 import minicraft.entity.furniture.Furniture;
@@ -59,6 +60,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 public class Player extends Mob implements ItemHolder, ClientTickable {
 	protected InputHandler input;
@@ -623,6 +625,21 @@ public class Player extends Mob implements ItemHolder, ClientTickable {
 			attackTime = 10;
 			boolean done = false;
 
+			// Fire a snowball if we have one.
+			if (Objects.equals(activeItem.getName(), "Snowballs")
+				&& stamina - 1 >= 0
+				&& ((StackableItem) activeItem).count > 0
+			) {
+				((StackableItem) activeItem).count--;
+				if ( ((StackableItem) activeItem).count <= 0 ) {
+					activeItem = null;
+				}
+
+				level.add(new Snowball(this, attackDir));
+				payStamina(2);
+				attackTime = 10;
+				return;
+			}
 			// Fire a bow if we have the stamina and an arrow.
 			if (activeItem instanceof ToolItem && stamina - 1 >= 0) {
 				ToolItem tool = (ToolItem) activeItem;

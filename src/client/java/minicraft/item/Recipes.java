@@ -57,6 +57,7 @@ public class Recipes {
 		craftRecipes.add(new Recipe("Plank Wall_1", "plank_3"));
 		craftRecipes.add(new Recipe("Wood Door_1", "plank_5"));
 		craftRecipes.add(new Recipe("Wood Fence_1", "plank_3"));
+		craftRecipes.add(new Recipe("Snowballs_1", "Snow_2"));
 
 		workbenchRecipes.add(new Recipe("Workbench_1", "Wood_10"));
 		workbenchRecipes.add(new Recipe("Torch_2", "Wood_1", "coal_1"));

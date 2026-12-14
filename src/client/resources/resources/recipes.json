@@ -1761,6 +1761,14 @@
       "Wood_2"
     ]}}
   },
+  "minicraft.advancements.recipes.snowballs": {
+    "requirements": [["has_snow"]],
+    "criteria": {"has_snow": {
+      "trigger": "inventory_changed",
+      "conditions": {"items": [{"items": ["Snow"]}]}
+    }},
+    "rewards": {"recipes": {"Snowballs_1": ["Snow_2"]}}
+  },
   "minicraft.advancements.recipes.yellow_bed_from_white_bed": {
     "requirements": [[
       "has_white_bed",

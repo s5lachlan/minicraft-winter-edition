@@ -12,7 +12,9 @@ but some sections are changed to compliant this project.
 - Analytics removed
 - Added snow and ice tiles
 - Added twigs, pebbles and grass tufts
+- Added snowballs
 - Added the Adze which is now required to break trees, it is crafted by tieing pebbles to sticks using grass tufts
+- Rock tools are now more expensive
 - Disabled the generation of sand
 - Restrict difficulty to hard, though a "Winter Edition" difficulty is planned (very very hard)
 - Removed world themes (because this is Winter Edition)

@@ -43,6 +43,7 @@ public class StackableItem extends Item {
 		items.add(new StackableItem("Pebbles", new LinkedSprite(SpriteType.Item, "pebble")));
 		items.add(new StackableItem("Twigs", new LinkedSprite(SpriteType.Item, "twig")));
 		items.add(new StackableItem("Grass Tufts", new LinkedSprite(SpriteType.Item, "grass_tuft")));
+		items.add(new StackableItem("Snowballs", new LinkedSprite(SpriteType.Item, "snowball")));
 
 		return items;
 	}

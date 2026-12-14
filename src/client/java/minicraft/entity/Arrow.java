@@ -70,7 +70,11 @@ public class Arrow extends Entity implements ClientTickable {
 		for (Entity hit : entitylist) {
 			if (hit instanceof Mob && hit != owner) {
 				Mob mob = (Mob) hit;
-				damage += (hit instanceof Player ? 0 : 3) + (criticalHit ? 0 : 1); // Extra damage bonus.
+				if (this instanceof Snowball) {
+					damage += (criticalHit ? 0 : 1);
+				} else {
+					damage += (hit instanceof Player ? 0 : 3) + (criticalHit ? 0 : 1); // Extra damage bonus.
+				}
 				damage = mob.calculateEntityDamage(this, damage);
 				mob.hurt(owner, damage, dir); //normal hurting to other mobs
 			}

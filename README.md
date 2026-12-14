@@ -28,7 +28,7 @@ Ever since the Air Wizard was defeated, the lands were peaceful, until one of hi
 - [ ] Remove white tutorial text which is hard to see
 - [ ] Add pebbles on the ground instead of flowers, kill all the flowers because they can't even survive here
 - [ ] Add sticks on the ground for you to pick up
-- [ ] Add snowballs, an arrow like projectile that can be crafted from snow that does 1 damage, they are crafted from Snow
+- [X] Add snowballs, an arrow like projectile that can be crafted from snow that does 1 damage.
 - [ ] Create pebble adze which allows you to hit stuff like your hand normally would, and then make your hand do 0 dmg by default
 - [ ] Add polar bears which are a food source that fights back if you attack it
 - [ ] Add penguins that fight back when you attack it and make them lay or drop eggs maybe like in Dont Starve

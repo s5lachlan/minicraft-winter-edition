@@ -121,6 +121,7 @@ public class Items {
 	}
 
 	public static Item arrowItem = get("arrow");
+	public static Item snowballItem = get("snowballs");
 
 	public static int getCount(Item item) {
 		if (item instanceof StackableItem) {
