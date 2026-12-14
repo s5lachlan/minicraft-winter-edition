@@ -42,6 +42,7 @@ public final class Tiles {
 		tiles.put((short) 6, new WaterTile("Water"));
 		// out of order because its a new tile
 		tiles.put((short) 70, new IceTile("Ice"));
+		tiles.put((short) 71, new SnowTile("Snow"));
 		// This is out of order because of lava buckets
 		tiles.put((short) 17, new LavaTile("Lava"));
 

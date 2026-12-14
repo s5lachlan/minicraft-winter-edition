@@ -145,7 +145,7 @@ public class LevelGen {
 					count[result.getTile(x, y).id & 0xffff]++;
 
 			if (count[Tiles.get("rock").id & 0xffff] < 100) continue;
-			if (count[Tiles.get("grass").id & 0xffff] < 100) continue;
+			if (count[Tiles.get("snow").id & 0xffff] < 100) continue;
 			if (count[Tiles.get("tree").id & 0xffff] < 100) continue;
 
 			if (count[Tiles.get("Stairs Down").id & 0xffff] < w / 21)
@@ -257,7 +257,7 @@ public class LevelGen {
 						} else if (val > 0.5 && mval < -1.5) {
 							map.setTile(x, y, Tiles.get("rock"), 0);
 						} else {
-							map.setTile(x, y, Tiles.get("grass"), 0);
+							map.setTile(x, y, Tiles.get("snow"), 0);
 						}
 
 						break;
@@ -268,14 +268,14 @@ public class LevelGen {
 						} else if (val > 0.5 && mval < -1.5) {
 							map.setTile(x, y, Tiles.get("rock"), 0);
 						} else {
-							map.setTile(x, y, Tiles.get("grass"), 0);
+							map.setTile(x, y, Tiles.get("snow"), 0);
 						}
 
 						break;
 					case "minicraft.settings.type.mountain":
 
 						if (val < -0.4) {
-							map.setTile(x, y, Tiles.get("grass"), 0);
+							map.setTile(x, y, Tiles.get("snow"), 0);
 						} else if (val > 0.5 && mval < -1.5) {
 							map.setTile(x, y, Tiles.get("ice"), 0);
 						} else {
@@ -289,7 +289,7 @@ public class LevelGen {
 						} else if (val > 0.5 && mval < -1.5) {
 							map.setTile(x, y, Tiles.get("rock"), 0);
 						} else {
-							map.setTile(x, y, Tiles.get("grass"), 0);
+							map.setTile(x, y, Tiles.get("snow"), 0);
 						}
 						break;
 				}
@@ -304,7 +304,7 @@ public class LevelGen {
 					int xx = x + random.nextInt(15) - random.nextInt(15);
 					int yy = y + random.nextInt(15) - random.nextInt(15);
 					if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-						if (map.getTile(xx, yy) == Tiles.get("grass")) {
+						if (map.getTile(xx, yy) == Tiles.get("snow")) {
 							map.setTile(xx, yy, Tiles.get("tree"), 0);
 						}
 					}
@@ -320,7 +320,7 @@ public class LevelGen {
 					int xx = x + random.nextInt(15) - random.nextInt(15);
 					int yy = y + random.nextInt(15) - random.nextInt(15);
 					if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-						if (map.getTile(xx, yy) == Tiles.get("grass")) {
+						if (map.getTile(xx, yy) == Tiles.get("snow")) {
 							map.setTile(xx, yy, Tiles.get("tree"), 0);
 						}
 					}
@@ -336,7 +336,8 @@ public class LevelGen {
 				int xx = x + random.nextInt(5) - random.nextInt(5);
 				int yy = y + random.nextInt(5) - random.nextInt(5);
 				if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-					if (map.getTile(xx, yy) == Tiles.get("grass")) {
+					if (map.getTile(xx, yy) == Tiles.get("snow")) {
+						// TODO: Remove flowers and replace with pebbles and twigs as they cannot survive in this climate.
 						map.setTile(xx, yy, Tiles.get("flower"), col + random.nextInt(3)); // Data determines what the flower is
 					}
 				}
@@ -699,6 +700,7 @@ public class LevelGen {
 					if (map.getTile(x, y) == Tiles.get("gold Ore")) pixels[i] = 0x000080;
 					if (map.getTile(x, y) == Tiles.get("gem Ore")) pixels[i] = 0x000080;
 					if (map.getTile(x, y) == Tiles.get("grass")) pixels[i] = 0x208020;
+					if (map.getTile(x, y) == Tiles.get("snow")) pixels[i] = 0xffffff;
 					if (map.getTile(x, y) == Tiles.get("rock")) pixels[i] = 0xa0a0a0;
 					if (map.getTile(x, y) == Tiles.get("dirt")) pixels[i] = 0x604040;
 					if (map.getTile(x, y) == Tiles.get("sand")) pixels[i] = 0xa0a040;

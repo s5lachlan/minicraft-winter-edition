@@ -1064,7 +1064,7 @@ public class Player extends Mob implements ItemHolder, ClientTickable {
 		// There are no tiles in the entire map which the player is allowed to stand on. Not likely.
 		if (spawnTilePositions.size() == 0) {
 			spawnPos = new Point(random.nextInt(level.w / 4) + level.w * 3 / 8, random.nextInt(level.h / 4) + level.h * 3 / 8);
-			level.setTile(spawnPos.x, spawnPos.y, Tiles.get("grass"));
+			level.setTile(spawnPos.x, spawnPos.y, Tiles.get("snow"));
 		} else { // Gets random valid spawn tile position.
 			spawnPos = spawnTilePositions.get(random.nextInt(spawnTilePositions.size()));
 		}

@@ -65,6 +65,11 @@ public class FenceTile extends Tile {
 		return Tiles.get((short) level.getData(x, y)).connectsToGrass(level, x, y);
 	}
 
+	@Override
+	public boolean connectsToSnow(Level level, int x, int y) {
+		return Tiles.get((short) level.getData(x, y)).connectsToSnow(level, x, y);
+	}
+
 	public void updateConnections(Level level, int x, int y) {
 		// TODO Tile#updateNeighbourhood
 		connectUp = level.getTile(x, y - 1) instanceof FenceTile;

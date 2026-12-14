@@ -25,6 +25,11 @@ public class PathTile extends Tile {
 		return true;
 	}
 
+	@Override
+	public boolean connectsToSnow(Level level, int x, int y) {
+		return true;
+	}
+
 	public boolean interact(Level level, int xt, int yt, Player player, Item item, Direction attackDir) {
 		if (item instanceof ToolItem) {
 			ToolItem tool = (ToolItem) item;

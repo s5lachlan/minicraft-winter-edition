@@ -22,6 +22,7 @@ Ever since the Air Wizard was defeated, the lands were peaceful, until one of hi
 - [X] Add ice that can be mined into water
 - [X] Water freezes back into ice
 - [X] Disable acorns, trees are now no longer renewable, break them wisely
+- [X] Days are now shorter, evenings are longer.
 - [ ] Add pebbles on the ground instead of flowers, kill all the flowers because they can't even survive here
 - [ ] Add sticks on the ground for you to pick up
 - [ ] Create pebble adze which allows you to hit stuff like your hand normally would, and then make your hand do 0 dmg by default
@@ -30,6 +31,7 @@ Ever since the Air Wizard was defeated, the lands were peaceful, until one of hi
 - [ ] Make farming impossible due to the climate
 - [ ] Stepping on ice lowers your temperature greatly
 - [ ] Swimming in water lowers your temperature greatly
+- [ ] Add snowmen and make them hard to craft, you need to shovel snow and then use a loom to craft a top-hat out of black wool, you also need a carrot which can be a rare dungeon drop maybe, and some pebbles for eyes and mouth.
 - [ ] Add campfires that help warm you up and turn ice and snow into water
 - [ ] Add a thirst meter and add the ability to dig up snow and turn it into water or drink water from a wooden cup, etc
 - [ ] Add/edit books to explain what's going on, e.g Antidious becomes a survival log about the harsh cold

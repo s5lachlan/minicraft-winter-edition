@@ -59,6 +59,11 @@ public class FlowerTile extends Tile {
 		return true;
 	}
 
+	@Override
+	public boolean connectsToSnow(Level level, int x, int y) {
+		return true;
+	}
+
 	public boolean tick(Level level, int xt, int yt) {
 		// TODO revise this method.
 		if (random.nextInt(30) != 0) return false; // Skips every 31 tick.
@@ -76,7 +81,7 @@ public class FlowerTile extends Tile {
 	}
 
 	public void render(Screen screen, Level level, int x, int y) {
-		Tiles.get("Grass").render(screen, level, x, y);
+		Tiles.get("Snow").render(screen, level, x, y);
 		FlowerVariant.values()[level.getData(x, y)].sprite.render(screen, level, x, y);
 	}
 
@@ -86,7 +91,7 @@ public class FlowerTile extends Tile {
 			if (tool.type == ToolType.Shovel) {
 				if (player.payStamina(2 - tool.level) && tool.payDurability()) {
 					int data = level.getData(x, y);
-					level.setTile(x, y, Tiles.get("Grass"));
+					level.setTile(x, y, Tiles.get("Snow"));
 					Sound.play("monsterhurt");
 					level.dropItem((x << 4) + 8, (y << 4) + 8, Items.get(FlowerVariant.values()[level.getData(x, y)].name));
 					AdvancementElement.AdvancementTrigger.ItemUsedOnTileTrigger.INSTANCE.trigger(
@@ -101,7 +106,7 @@ public class FlowerTile extends Tile {
 
 	public boolean hurt(Level level, int x, int y, Mob source, int dmg, Direction attackDir) {
 		level.dropItem((x << 4) + 8, (y << 4) + 8, Items.get(FlowerVariant.values()[level.getData(x, y)].name));
-		level.setTile(x, y, Tiles.get("Grass"));
+		level.setTile(x, y, Tiles.get("Snow"));
 		return true;
 	}
 }

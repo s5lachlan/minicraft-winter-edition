@@ -64,9 +64,14 @@ public class TreeTile extends Tile {
 		return true;
 	}
 
+	@Override
+	public boolean connectsToSnow(Level level, int x, int y) {
+		return true;
+	}
+
 	@SuppressWarnings("PointlessArithmeticExpression")
 	public void render(Screen screen, Level level, int x, int y) {
-		Tiles.get("Grass").render(screen, level, x, y);
+		Tiles.get("Snow").render(screen, level, x, y);
 
 		TreeType thisType = level.treeTypes[x + y * level.w];
 		// Checking whether the target direction has targeted the same TreeTile
@@ -160,7 +165,7 @@ public class TreeTile extends Tile {
 		level.add(new TextParticle("" + dmg, x * 16 + 8, y * 16 + 8, Color.RED));
 		if (damage >= treeHealth) {
 			level.dropItem(x * 16 + 8, y * 16 + 8, 1, 3, Items.get("Wood"));
-			level.setTile(x, y, Tiles.get("Grass"));
+			level.setTile(x, y, Tiles.get("Snow"));
 			AchievementsDisplay.setAchievement("minicraft.achievement.woodcutter", true);
 		} else {
 			level.setData(x, y, damage);

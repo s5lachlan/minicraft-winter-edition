@@ -27,6 +27,11 @@ public class SaplingTile extends Tile {
 	}
 
 	@Override
+	public boolean connectsToSnow(Level level, int x, int y) {
+		return onType.connectsToSnow(level, x, y);
+	}
+
+	@Override
 	public boolean connectsToFluid(Level level, int x, int y) {
 		return onType.connectsToFluid(level, x, y);
 	}

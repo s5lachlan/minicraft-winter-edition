@@ -41,6 +41,12 @@ public class SignTile extends Tile {
 		return Tiles.get((short) level.getData(x, y)).connectsToGrass(level, x, y);
 	}
 
+	@Override
+	public boolean connectsToSnow(Level level, int x, int y) {
+		return Tiles.get((short) level.getData(x, y)).connectsToSnow(level, x, y);
+	}
+
+
 	public void render(Screen screen, Level level, int x, int y) {
 		Tiles.get((short) level.getData(x, y)).render(screen, level, x, y);
 		sprite.render(screen, level, x, y);

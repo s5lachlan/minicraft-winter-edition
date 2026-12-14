@@ -32,29 +32,11 @@ public class GrassTile extends Tile {
 		return true;
 	}
 
-	// Added snow footsteps
-	public void steppedOn(Level level, int x, int y, Entity entity) {
-		if (entity instanceof Mob) {
-			if (((Mob) entity).walkDist % 8 == 0) { // Mob animation changes by every 2^3 in walkDist.
-				int spawnX = entity.x - 4; // Shifting is done to ensure that the center of particle is located
-				int spawnY = entity.y - 4; // at the center of the mob.
-				switch (((Mob) entity).dir) { // Shifting along the orthogonal axis of direction.
-					case NONE: // UNKNOWN
-						return;
-					case UP: case DOWN: // y-axis
-						spawnX += (random.nextInt(2) + 2) * (((((Mob) entity).walkDist) >> 3) % 2 == 0 ? 1 : -1);
-						break;
-					case LEFT: case RIGHT: // x-axis
-						spawnY += (random.nextInt(2) + 2) * (((((Mob) entity).walkDist) >> 3) % 2 == 0 ? 1 : -1);
-						break;
-				}
-
-				level.add(new SnowParticle(spawnX, spawnY));
-			}
-		}
-	}
-
 	public boolean tick(Level level, int xt, int yt) {
+		// 1 in 150 chance to turn into snow
+		if (random.nextInt(150) == 0) {
+			level.setTile(xt, yt, Tiles.get("Snow"));
+		}
 		// TODO revise this method.
 		if (random.nextInt(40) != 0) return false;
 

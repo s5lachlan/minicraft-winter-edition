@@ -60,7 +60,7 @@ public class Updater extends Game {
 	public enum Time {
 		Morning(0),
 		Day(dayLength / 4),
-		Evening(dayLength / 2),
+		Evening(dayLength / 3),
 		Night(dayLength / 4 * 3);
 
 		public int tickTime;
@@ -227,7 +227,7 @@ public class Updater extends Game {
 					} else if (isMode("minicraft.settings.mode.creative") && input.getMappedKey("SHIFT-W").isClicked()) {
 						Game.setDisplay(new LevelTransitionDisplay(1));
 					}
-					
+
 					if (input.getMappedKey("F3-L").isClicked()) {
 						// Print all players on all levels, and their coordinates.
 						Logging.WORLD.info("Printing players on all levels.");

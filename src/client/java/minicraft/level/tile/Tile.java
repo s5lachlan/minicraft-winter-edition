@@ -160,6 +160,9 @@ public abstract class Tile {
 	/** Whether the tile connects to grass tile in appearance. */
 	public boolean connectsToGrass(Level level, int x, int y) { return false; }
 
+	/** Whether the tile connects to snow tile in appearance. */
+	public boolean connectsToSnow(Level level, int x, int y) { return false; }
+
 	/** Whether the tile connects to sand tile in appearance. */
 	public boolean connectsToSand(Level level, int x, int y) { return false; }
 
