@@ -365,8 +365,8 @@
       }
     },
     "rewards": {"recipes": {"Rock Sword_1": [
-      "Stone_5",
-      "Wood_5"
+      "Stone_10",
+      "Wood_10"
     ]}}
   },
   "minicraft.advancements.recipes.brown_wool": {
@@ -404,6 +404,14 @@
       "conditions": {"items": [{"items": ["Iron"]}]}
     }},
     "rewards": {"recipes": {"Shears_1": ["Iron_4"]}}
+  },
+  "minicraft.advancements.recipes.adze": {
+    "requirements": [["has_twigs"]],
+    "criteria": {"has_twigs": {
+      "trigger": "inventory_changed",
+      "conditions": {"items": [{"items": ["Twigs"]}]}
+    }},
+    "rewards": {"recipes": {"Adze_1": ["Twigs_2","Pebbles_3","Grass Tufts_2"]}}
   },
   "minicraft.advancements.recipes.wood_door": {
     "requirements": [["has_plank"]],
@@ -483,8 +491,8 @@
     },
     "rewards": {"recipes": {"Rock Bow_1": [
       "String_2",
-      "Stone_5",
-      "Wood_5"
+      "Stone_10",
+      "Wood_10"
     ]}}
   },
   "minicraft.advancements.recipes.gem_bow": {
@@ -911,8 +919,8 @@
       }
     },
     "rewards": {"recipes": {"Rock Pickaxe_1": [
-      "Stone_5",
-      "Wood_5"
+      "Stone_10",
+      "Wood_10"
     ]}}
   },
   "minicraft.advancements.recipes.orange_bed": {
@@ -1227,8 +1235,8 @@
       }
     },
     "rewards": {"recipes": {"Rock Axe_1": [
-      "Stone_5",
-      "Wood_5"
+      "Stone_10",
+      "Wood_10"
     ]}}
   },
   "minicraft.advancements.recipes.orange_clothes": {
@@ -1519,8 +1527,8 @@
       }
     },
     "rewards": {"recipes": {"Rock Shovel_1": [
-      "Stone_5",
-      "Wood_5"
+      "Stone_10",
+      "Wood_10"
     ]}}
   },
   "minicraft.advancements.recipes.escape_potion": {
@@ -2103,8 +2111,8 @@
       }
     },
     "rewards": {"recipes": {"Rock Hoe_1": [
-      "Stone_5",
-      "Wood_5"
+      "Stone_10",
+      "Wood_10"
     ]}}
   },
   "minicraft.advancements.recipes.chest": {

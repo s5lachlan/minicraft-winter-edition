@@ -50,6 +50,7 @@ public class Recipes {
 	public static final ArrayList<Recipe> dyeVatRecipes = new ArrayList<>();
 
 	static {
+		craftRecipes.add(new Recipe("Adze_1", "Twigs_2","Pebbles_3","Grass Tufts_2"));
 		craftRecipes.add(new Recipe("Workbench_1", "Wood_10"));
 		craftRecipes.add(new Recipe("Torch_2", "Wood_1", "coal_1"));
 		craftRecipes.add(new Recipe("plank_2", "Wood_1"));
@@ -94,12 +95,12 @@ public class Recipes {
 		workbenchRecipes.add(new Recipe("Wood Pickaxe_1", "Wood_5"));
 		workbenchRecipes.add(new Recipe("Wood Shovel_1", "Wood_5"));
 		workbenchRecipes.add(new Recipe("Wood Bow_1", "Wood_5", "string_2"));
-		workbenchRecipes.add(new Recipe("Rock Sword_1", "Wood_5", "Stone_5"));
-		workbenchRecipes.add(new Recipe("Rock Axe_1", "Wood_5", "Stone_5"));
-		workbenchRecipes.add(new Recipe("Rock Hoe_1", "Wood_5", "Stone_5"));
-		workbenchRecipes.add(new Recipe("Rock Pickaxe_1", "Wood_5", "Stone_5"));
-		workbenchRecipes.add(new Recipe("Rock Shovel_1", "Wood_5", "Stone_5"));
-		workbenchRecipes.add(new Recipe("Rock Bow_1", "Wood_5", "Stone_5", "string_2"));
+		workbenchRecipes.add(new Recipe("Rock Sword_1", "Wood_10", "Stone_10"));
+		workbenchRecipes.add(new Recipe("Rock Axe_1", "Wood_10", "Stone_10"));
+		workbenchRecipes.add(new Recipe("Rock Hoe_1", "Wood_10", "Stone_10"));
+		workbenchRecipes.add(new Recipe("Rock Pickaxe_1", "Wood_10", "Stone_10"));
+		workbenchRecipes.add(new Recipe("Rock Shovel_1", "Wood_10", "Stone_10"));
+		workbenchRecipes.add(new Recipe("Rock Bow_1", "Wood_10", "Stone_10", "string_2"));
 
 		workbenchRecipes.add(new Recipe("arrow_3", "Wood_2", "Stone_2"));
 		workbenchRecipes.add(new Recipe("Leather Armor_1", "leather_10"));

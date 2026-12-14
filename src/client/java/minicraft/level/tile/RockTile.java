@@ -47,7 +47,7 @@ public class RockTile extends Tile {
 
 	public boolean hurt(Level level, int x, int y, Mob source, int dmg, Direction attackDir) {
 		dropCoal = false; // Can only be reached when player hits w/o pickaxe, so remove ability to get coal
-		hurt(level, x, y, dmg);
+		hurt(level, x, y, 0);
 		return true;
 	}
 
@@ -83,8 +83,6 @@ public class RockTile extends Tile {
 		if (damage >= maxHealth) {
 			int stone = 1;
 			if (dropCoal) {
-				stone += random.nextInt(3) + 1;
-
 				int coal = 1;
 				if (!Settings.get("diff").equals("minicraft.settings.difficulty.hard")) {
 					coal += 1;

@@ -59,6 +59,7 @@ public class ToolItem extends Item {
 		super(type.name(), new LinkedSprite(SpriteType.Item, getSpriteName(type.toString(), "")));
 
 		this.type = type;
+		this.damage = type.initialDamage;
 		dur = type.durability;
 	}
 

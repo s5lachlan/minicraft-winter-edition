@@ -17,20 +17,28 @@ Ever since the Air Wizard was defeated, the lands were peaceful, until one of hi
 
 - [ ] Winter ambience
 - [X] Snow instead of grass
+- [X] Ability to shovel snow
 - [X] Snowy trees
 - [X] Winter-styled enemies
 - [X] Add ice that can be mined into water
 - [X] Water freezes back into ice
 - [X] Disable acorns, trees are now no longer renewable, break them wisely
 - [X] Days are now shorter, evenings are longer.
+- [ ] Add crafting descriptions
+- [ ] Remove white tutorial text which is hard to see
 - [ ] Add pebbles on the ground instead of flowers, kill all the flowers because they can't even survive here
 - [ ] Add sticks on the ground for you to pick up
+- [ ] Add snowballs, an arrow like projectile that can be crafted from snow that does 1 damage, they are crafted from Snow
 - [ ] Create pebble adze which allows you to hit stuff like your hand normally would, and then make your hand do 0 dmg by default
 - [ ] Add polar bears which are a food source that fights back if you attack it
+- [ ] Add penguins that fight back when you attack it and make them lay or drop eggs maybe like in Dont Starve
+- [ ] Make passive mobs attack you
 - [ ] Remove passive mobs like cows and pigs that wouldn't survive in this climate
 - [ ] Make farming impossible due to the climate
 - [ ] Stepping on ice lowers your temperature greatly
 - [ ] Swimming in water lowers your temperature greatly
+- [ ] Add some festive items like candy canes that greatly replenish health but are dungeon loot, presents, etc, but do not go overboard on them
+- [ ] Add Ghosts like in Dont Starve where if you die you become a ghost and get to spectate your world
 - [ ] Add snowmen and make them hard to craft, you need to shovel snow and then use a loom to craft a top-hat out of black wool, you also need a carrot which can be a rare dungeon drop maybe, and some pebbles for eyes and mouth.
 - [ ] Add campfires that help warm you up and turn ice and snow into water
 - [ ] Add a thirst meter and add the ability to dig up snow and turn it into water or drink water from a wooden cup, etc

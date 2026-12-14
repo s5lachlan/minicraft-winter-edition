@@ -60,11 +60,6 @@ public class TreeTile extends Tile {
 	}
 
 	@Override
-	public boolean connectsToGrass(Level level, int x, int y) {
-		return true;
-	}
-
-	@Override
 	public boolean connectsToSnow(Level level, int x, int y) {
 		return true;
 	}
@@ -127,7 +122,7 @@ public class TreeTile extends Tile {
 
 	@Override
 	public boolean hurt(Level level, int x, int y, Mob source, int dmg, Direction attackDir) {
-		hurt(level, x, y, dmg);
+		hurt(level, x, y, 0);
 		return true;
 	}
 
@@ -137,7 +132,7 @@ public class TreeTile extends Tile {
 			return false; // Go directly to hurt method
 		if (item instanceof ToolItem) {
 			ToolItem tool = (ToolItem) item;
-			if (tool.type == ToolType.Axe) {
+			if (tool.type == ToolType.Axe || tool.type == ToolType.Adze) {
 				if (player.payStamina(4 - tool.level) && tool.payDurability()) {
 					int data = level.getData(xt, yt);
 					hurt(level, xt, yt, tool.getDamage());
@@ -152,7 +147,7 @@ public class TreeTile extends Tile {
 	}
 
 	public void hurt(Level level, int x, int y, int dmg) {
-		if (random.nextInt(100) == 0)
+		if (random.nextInt(100) == 0 && dmg != 0)
 			level.dropItem(x * 16 + 8, y * 16 + 8, Items.get("Apple"));
 
 		int damage = level.getData(x, y) + dmg;
@@ -165,6 +160,7 @@ public class TreeTile extends Tile {
 		level.add(new TextParticle("" + dmg, x * 16 + 8, y * 16 + 8, Color.RED));
 		if (damage >= treeHealth) {
 			level.dropItem(x * 16 + 8, y * 16 + 8, 1, 3, Items.get("Wood"));
+			level.dropItem(x * 16 + 8, y * 16 + 8, 1, 2, Items.get("Twigs"));
 			level.setTile(x, y, Tiles.get("Snow"));
 			AchievementsDisplay.setAchievement("minicraft.achievement.woodcutter", true);
 		} else {

@@ -8,11 +8,13 @@ public enum ToolType {
 	Axe(4, 34),
 	Bow(5, 30),
 	Claymore(6, 44),
-	Shears(0, 42, true);
+	Shears(0, 42, true),
+	Adze(0,20,true,5);
 
 	public final int xPos; // X Position of origin
 	public final int yPos; // Y position of origin
 	public final int durability;
+	public final int initialDamage;
 	public final boolean noLevel;
 
 	/**
@@ -26,6 +28,7 @@ public enum ToolType {
 		this.xPos = xPos;
 		yPos = 13;
 		durability = dur;
+		initialDamage = 0;
 		noLevel = false;
 	}
 
@@ -40,6 +43,22 @@ public enum ToolType {
 		yPos = 12;
 		this.xPos = xPos;
 		durability = dur;
+		initialDamage = 0;
+		this.noLevel = noLevel;
+	}
+
+	/**
+	 * Create a tool with a specified damage value.
+	 * Uses line 13 in the items spritesheet.
+	 * @param xPos X position of the sprite in the spritesheet.
+	 * @param dur Durabiltity of the tool.
+	 * @param noLevel If the tool has only one level.
+	 */
+	ToolType(int xPos, int dur, boolean noLevel, int initialDamage) {
+		yPos = 12;
+		this.xPos = xPos;
+		durability = dur;
+		this.initialDamage = initialDamage;
 		this.noLevel = noLevel;
 	}
 }

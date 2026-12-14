@@ -55,11 +55,6 @@ public class FlowerTile extends Tile {
 	}
 
 	@Override
-	public boolean connectsToGrass(Level level, int x, int y) {
-		return true;
-	}
-
-	@Override
 	public boolean connectsToSnow(Level level, int x, int y) {
 		return true;
 	}

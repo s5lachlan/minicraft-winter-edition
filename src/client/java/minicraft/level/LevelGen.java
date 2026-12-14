@@ -337,8 +337,12 @@ public class LevelGen {
 				int yy = y + random.nextInt(5) - random.nextInt(5);
 				if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
 					if (map.getTile(xx, yy) == Tiles.get("snow")) {
-						// TODO: Remove flowers and replace with pebbles and twigs as they cannot survive in this climate.
-						map.setTile(xx, yy, Tiles.get("flower"), col + random.nextInt(3)); // Data determines what the flower is
+						if (random.nextInt(4) == 0)
+							map.setTile(xx, yy, Tiles.get("pebbles"),0);
+						else if (random.nextInt(4) == 0)
+							map.setTile(xx, yy, Tiles.get("twigs"),0);
+						else if (random.nextInt(4) == 0)
+							map.setTile(xx, yy, Tiles.get("Grass Tuft"),0);
 					}
 				}
 			}
