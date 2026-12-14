@@ -223,6 +223,11 @@ public class Renderer extends Game {
 	 * Renders the main game GUI (hearts, Stamina bolts, name of the current item, etc.)
 	 */
 	private static void renderGui() {
+		// Snow overlay
+		// TODO: Make this better as currently one could confuse it for fog, for example.
+		if (player.getLevel().depth == 0)
+			screen.fillRect(0,0,Screen.w,Screen.h,Color.WHITE,0.5f);
+
 		// This draws the black square where the selected item would be if you were holding it
 		if (!isMode("minicraft.settings.mode.creative") || player.activeItem != null) {
 			for (int x = 10; x < 26; x++) {

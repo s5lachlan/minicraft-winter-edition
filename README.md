@@ -25,11 +25,15 @@ Ever since the Air Wizard was defeated, the lands were peaceful, until one of hi
 - [X] Disable acorns, trees are now no longer renewable, break them wisely
 - [X] Days are now shorter, evenings are longer.
 - [ ] Add crafting descriptions
+- [ ] Add tool hotbar keys or a last item used key
+- [ ] Adjust Enemy HP as they die really easily
+- [ ] Remove old version checks and set version to 1.0.0
+- [ ] Create Ice Equipment, like an Ice Bow maybe.
 - [ ] Remove white tutorial text which is hard to see
-- [ ] Add pebbles on the ground instead of flowers, kill all the flowers because they can't even survive here
-- [ ] Add sticks on the ground for you to pick up
+- [X] Add pebbles on the ground instead of flowers, kill all the flowers because they can't even survive here
+- [X] Add sticks on the ground for you to pick up
 - [X] Add snowballs, an arrow like projectile that can be crafted from snow that does 1 damage.
-- [ ] Create pebble adze which allows you to hit stuff like your hand normally would, and then make your hand do 0 dmg by default
+- [X] Create pebble adze which allows you to hit stuff like your hand normally would, and then make your hand do 0 dmg by default
 - [ ] Add polar bears which are a food source that fights back if you attack it
 - [ ] Add penguins that fight back when you attack it and make them lay or drop eggs maybe like in Dont Starve
 - [ ] Make passive mobs attack you
@@ -45,7 +49,7 @@ Ever since the Air Wizard was defeated, the lands were peaceful, until one of hi
 - [ ] Add/edit books to explain what's going on, e.g Antidious becomes a survival log about the harsh cold
 - [ ] Convert the air wizard into the ice wizard. Have the story be that the Ice Wizard has frozen the entire world, killing most life and making survival a pain
 - [ ] Temperature bar that decreases if you aren't near a campfire or source of warmth and other temperature mechanics
-- [ ] Snowing overlay effect
+- [ ] Snowing overlay effect. Could draw a semi transparent white instead of something annoying
 - [X] Redo repository media to match Winter theme
 - [X] Remove world themes
 - [ ] Custom Logo utilizing the original font

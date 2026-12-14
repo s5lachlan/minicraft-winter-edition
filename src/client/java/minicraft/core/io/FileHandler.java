@@ -40,7 +40,7 @@ public class FileHandler extends Game {
 
 	static {
 		OS = System.getProperty("os.name").toLowerCase();
-		String local = "playminicraft/mods/Minicraft_Plus";
+		String local = "playminicraft/mods/Minicraft_Winter_Edition";
 
 		if (OS.contains("windows")) // windows
 			systemGameDir = System.getenv("APPDATA");

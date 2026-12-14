@@ -8,6 +8,7 @@ import org.intellij.lang.annotations.MagicConstant;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.AlphaComposite;
+import java.awt.Composite;
 import java.awt.Graphics2D;
 import java.awt.RadialGradientPaint;
 import java.awt.image.BufferedImage;
@@ -162,6 +163,31 @@ public class Screen {
 		public void render(Graphics2D graphics) {
 			graphics.setColor(new java.awt.Color(color));
 			graphics.fillRect(xp, yp, w, h);
+		}
+	}
+
+	private static class TransparentFillRectRendering implements Rendering {
+		private final int xp, yp, w, h, color;
+		private final float transparency;
+
+		public TransparentFillRectRendering(int xp, int yp, int w, int h, int color, float transparency) {
+			this.xp = xp;
+			this.yp = yp;
+			this.w = w;
+			this.h = h;
+			this.color = color;
+			this.transparency = transparency;
+		}
+
+		@Override
+		public void render(Graphics2D graphics) {
+			Composite oldComposite = graphics.getComposite();
+			graphics.setComposite(AlphaComposite.getInstance(
+				AlphaComposite.SRC_OVER, transparency
+			));
+			graphics.setColor(new java.awt.Color(color));
+			graphics.fillRect(xp, yp, w, h);
+			graphics.setComposite(oldComposite);
 		}
 	}
 
@@ -385,6 +411,10 @@ public class Screen {
 
 	public void fillRect(int xp, int yp, int w, int h, int color) {
 		queue(new FillRectRendering(xp, yp, w, h, color));
+	}
+
+	public void fillRect(int xp, int yp, int w, int h, int color, float transparency) {
+		queue(new TransparentFillRectRendering(xp, yp, w, h, color, transparency));
 	}
 
 	public void drawRect(int xp, int yp, int w, int h, int color) {
