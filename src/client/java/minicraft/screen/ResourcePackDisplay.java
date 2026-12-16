@@ -1009,5 +1009,16 @@ public class ResourcePackDisplay extends Display {
 				Logging.RESOURCEHANDLER_LOCALIZATION.debug(e, "Unable to load audio: {} in pack : {}", f, pack.name);
 			}
 		}
+
+		for (String f : pack.getFiles("assets/music/", (path, isDir) -> path.toString().endsWith(".ogg") && !isDir)) {
+			String name = Paths.get(f).getFileName().toString();
+			try {
+				Sound.loadMusic(name.substring(0, name.length() - 4), new BufferedInputStream(pack.getResourceAsStream(f)), pack.name);
+			} catch (IOException e) {
+				Logging.RESOURCEHANDLER_LOCALIZATION.debug(e, "Unable to load audio: {} in pack : {}", f, pack.name);
+			}
+		}
 	}
+
+
 }

@@ -4,6 +4,7 @@ import minicraft.core.Game;
 import minicraft.core.World;
 import minicraft.core.io.InputHandler;
 import minicraft.core.io.Localization;
+import minicraft.core.io.Sound;
 import minicraft.gfx.Color;
 import minicraft.saveload.Save;
 import minicraft.screen.entry.BlankEntry;
@@ -17,12 +18,17 @@ import java.util.Arrays;
 public class PauseDisplay extends Display {
 
 	public PauseDisplay() {
+		Sound.pauseMusic();
+
 		String upString = Localization.getLocalized("minicraft.displays.pause.display.help.scroll", Game.input.getMapping("cursor-up"), Game.input.getMapping("cursor-down"));
 		String selectString = Localization.getLocalized("minicraft.displays.pause.display.help.choose", Game.input.getMapping("select"));
 
 		ArrayList<ListEntry> entries = new ArrayList<>(Arrays.asList(
 			new BlankEntry(),
-			new SelectEntry("minicraft.displays.pause.return", () -> Game.setDisplay(null)),
+			new SelectEntry("minicraft.displays.pause.return", () -> {
+				Sound.unpauseMusic();
+				Game.setDisplay(null);
+			}),
 			new SelectEntry("minicraft.display.options_display", () -> Game.setDisplay(new OptionsWorldDisplay())),
 			new SelectEntry("minicraft.displays.achievements", () -> Game.setDisplay(new AchievementsDisplay()))
 		));
@@ -71,7 +77,9 @@ public class PauseDisplay extends Display {
 	@Override
 	public void tick(InputHandler input) {
 		super.tick(input);
-		if (input.inputPressed("pause"))
+		if (input.inputPressed("pause")) {
 			Game.exitDisplay();
+			Sound.unpauseMusic();
+		}
 	}
 }

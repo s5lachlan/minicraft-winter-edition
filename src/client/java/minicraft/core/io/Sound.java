@@ -1,248 +1,326 @@
 package minicraft.core.io;
 
-import minicraft.core.CrashHandler;
-import minicraft.util.Logging;
-import org.jetbrains.annotations.Nullable;
+import org.lwjgl.openal.AL;
+import org.lwjgl.openal.ALC;
+import org.lwjgl.openal.ALCCapabilities;
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.DataLine;
-import javax.sound.sampled.Line;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.SourceDataLine;
-import javax.sound.sampled.UnsupportedAudioFileException;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.nio.IntBuffer;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.Optional;
+import java.util.Map;
+import java.util.Set;
+
+import static org.lwjgl.openal.AL10.*;
+import static org.lwjgl.openal.ALC10.*;
+import static org.lwjgl.system.MemoryUtil.*;
+
+import static org.lwjgl.stb.STBVorbis.*;
+import static org.lwjgl.system.libc.LibCStdlib.free;
+import org.lwjgl.system.MemoryStack;
+import java.nio.ShortBuffer;
+import java.io.IOException;
 
 public class Sound {
-	// Creates sounds from their respective files
-	private static final HashMap<String, Sound> sounds = new HashMap<>();
-	private static final LinkedList<AudioPointer> pointers = new LinkedList<>();
-	private static final AudioFormat STANDARD_FORMAT =
-		new AudioFormat(44100, 16, 2, true, true);
-	private static final int MAX_BUFFER_SIZE = 4096;
-	private static final SourceDataLine dataLine;
-	private static final int internalBufferSize;
+	private static long device;
+	private static long context;
 
-	/*
-	 * Only 2/16/44100 and 1/16/44100 PCM_SIGNED are supported.
-	 */
+	// Buffers are basically storing IDs to the audio data in OpenAL
+	private static final Map<String, Integer> sfxBuffers = new HashMap<>();
+	private static final Map<String, Integer> musicBuffers = new HashMap<>();
 
-	static {
+	// Sources are IDs to the AudioSources currently playing
+	private static final Set<Integer> sfxSources = new HashSet<>();
+
+	// ID of the current music playing, which should be only 1 music at all times.
+	// Allows me to keep track of the music easier. I believe only 1 music should play at a time.
+	private static int music;
+
+	public static void init() {
+		// Create OpenAL device
+		device = alcOpenDevice((ByteBuffer) null);
+		if (device == NULL) {
+			throw new IllegalStateException("Could not open OpenAL Device");
+		}
+
+		// Create OpenAL context
+		context = alcCreateContext(device, (IntBuffer) null);
+
+		if (context == NULL) {
+			alcCloseDevice(device);
+			throw new IllegalStateException("Could not create OpenAL context");
+		}
+
+		// Make context current.
+		if (!alcMakeContextCurrent(context)) {
+			alcDestroyContext(context);
+			alcCloseDevice(device);
+			throw new IllegalStateException(
+				"Could not make OpenAL context current"
+			);
+		}
+
+		// Create OpenAL capabilities.
+		ALCCapabilities alcCapabilities = ALC.createCapabilities(device);
+		AL.createCapabilities(alcCapabilities);
+
+		System.out.println("[Sound] OpenAL initialised!");
+	}
+
+	// Plays a sound
+	public static int play(String key) {
+		if (!(boolean) Settings.get("sound")) return 0;
+
+		if (sfxBuffers.get(key) == null) {
+			System.out.println("Could not play sound: " + key );
+			return 0;
+		}
+
+		int buffer = sfxBuffers.get(key);
+
+		// Each playback gets its own source.
+		int source = alGenSources();
+
+		alSourcei(source, AL_BUFFER, buffer);
+
+		alSourcePlay(source);
+		sfxSources.add(source);
+
+		return source;
+	}
+
+	// Plays music
+	public static void playMusic(String key, boolean loop) {
+		if (!(boolean) Settings.get("sound")) return;
+
+		if (musicBuffers.get(key) == null) {
+			System.out.println("Could not play music: " + key );
+			return;
+		}
+
+		int buffer = musicBuffers.get(key);
+
+		// Stop music if it's already playing
+		stopMusic();
+
+		music = alGenSources();
+
+		alSourcei(music, AL_BUFFER, buffer);
+		if (loop) alSourcei(music, AL_LOOPING, AL_TRUE);
+
+		alSourcePlay(music);
+	}
+
+	public static void stopMusic() {
+		// Stop music if already playing
+		if (alIsSource(music)) {
+			int state = alGetSourcei(
+				music,
+				AL_SOURCE_STATE
+			);
+
+			if (state == AL_PLAYING || state == AL_PAUSED) {
+				alSourceStop(music);
+				alDeleteSources(music);
+			}
+		}
+	}
+
+	public static void pauseMusic() {
+		if (alIsSource(music)) {
+			int state = alGetSourcei(
+				music,
+				AL_SOURCE_STATE
+			);
+
+			if (state == AL_PLAYING) {
+				alSourcePause(music);
+			}
+		}
+	}
+
+	public static void unpauseMusic() {
+		if (!(boolean) Settings.get("sound")) return;
+
+		if (alIsSource(music)) {
+			int state = alGetSourcei(
+				music,
+				AL_SOURCE_STATE
+			);
+
+			if (state == AL_PAUSED) {
+				alSourcePlay(music);
+			}
+		}
+	}
+
+	public static void stopSounds() {
+		// Delete all active sources.
+		for (int source : sfxSources) {
+			if (alIsSource(source)) {
+				alSourceStop(source);
+				alDeleteSources(source);
+			}
+		}
+
+		sfxSources.clear();
+	}
+
+	public static void tick() {
+		Iterator<Integer> sfx = sfxSources.iterator();
+		while (sfx.hasNext()) {
+			int source = sfx.next();
+
+			int state = alGetSourcei(
+				source,
+				AL_SOURCE_STATE
+			);
+
+			if (state == AL_STOPPED) {
+				System.out.println("Ended source " + source);
+				alDeleteSources(source);
+				sfx.remove();
+			}
+		}
+	}
+
+	// For OGG files
+	public static void loadMusic(String key, InputStream in, String pack) {
+		try(MemoryStack stack = MemoryStack.stackPush()){
+			//Stack allocate audio properties because they're small bits of data.
+			IntBuffer channels = stack.mallocInt(1);
+			IntBuffer sampleRate = stack.mallocInt(1);
+
+			//STBVorbis can't read Java Resources, so we have to read the file to it.
+			byte[] resourceContents = new byte[in.available()];
+			in.read(resourceContents);
+
+			ByteBuffer resourceBuffer = memAlloc(resourceContents.length); //We allocate this buffer on the heap because the audio file itself could be bigger than the 64k stack.
+			resourceBuffer.put(resourceContents);
+			resourceBuffer.flip();
+
+			//STBVorbis is here to decode the .ogg file.
+			ShortBuffer rawAudio = stb_vorbis_decode_memory(resourceBuffer, channels, sampleRate);
+
+			//We don't need the vorbis file in memory anymore, as we have the raw audio data now, so let's clean up as we go.
+			memFree(resourceBuffer);
+
+			//I think this code speaks for itself.
+			int format = -1;
+			int numOfChannels = channels.get(0);
+			if(numOfChannels == 1)
+				format = AL_FORMAT_MONO16;
+			else if(numOfChannels == 2)
+				format = AL_FORMAT_STEREO16;
+
+			//Now we'll put the audio data into an OpenAL Buffer.
+			int alBuffer = alGenBuffers();
+			alBufferData(alBuffer, format, rawAudio, sampleRate.get(0));
+
+			//Now that OpenAL has the data, we don't need it anymore. Bye-bye.
+			free(rawAudio);
+
+			// Store ID in buffers
+			musicBuffers.put(key,alBuffer);
+		}
+		catch(IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	// For WAV files
+	public static void loadSound(String key, InputStream in, String pack) {
 		try {
-			dataLine = AudioSystem.getSourceDataLine(STANDARD_FORMAT);
-			dataLine.open();
-			// Assume DirectAudioDevice is used
-			internalBufferSize = ((int) (STANDARD_FORMAT.getFrameRate() / 2)) * STANDARD_FORMAT.getFrameSize();
-		} catch (LineUnavailableException e) {
+			AudioInputStream ain = AudioSystem.getAudioInputStream(in);
+			AudioFormat sourceFormat = ain.getFormat();
+
+			int channels = sourceFormat.getChannels();
+			if (channels != 1 && channels != 2) {
+				throw new IllegalArgumentException(
+					"Only mono and stereo WAV files supported"
+				);
+			}
+
+			// Convert WAV to 16-bit signed PCM.
+			AudioFormat targetFormat = new AudioFormat(
+				AudioFormat.Encoding.PCM_SIGNED,
+				sourceFormat.getSampleRate(),
+				16,
+				channels,
+				channels * 2,
+				sourceFormat.getSampleRate(),
+				false
+			);
+
+			try (AudioInputStream pcm = AudioSystem.getAudioInputStream(targetFormat, ain)) {
+				byte[] audioBytes = new byte[pcm.available()];
+				// Read into audioBytes
+				pcm.read(audioBytes);
+				ByteBuffer audioData = memAlloc(audioBytes.length);
+
+				try {
+					audioData.put(audioBytes);
+					audioData.flip();
+
+					int buffer = alGenBuffers();
+					int format = channels == 1 ? AL_FORMAT_MONO16 : AL_FORMAT_STEREO16;
+
+					alBufferData(
+						buffer,
+						format,
+						audioData,
+						(int) targetFormat.getSampleRate()
+					);
+					// Store ID in buffers
+					sfxBuffers.put(key,buffer);
+				} finally { memFree(audioData); }
+			} catch (Exception e) {
+				throw new RuntimeException(
+					"Could not load WAV: " + key, e
+				);
+			}
+
+		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
 	}
 
-	private final short[] raw;
-
-	private class AudioPointer {
-		private int offset = 0;
-
-		public Optional<Short> getData() {
-			if (offset == raw.length) return Optional.empty();
-			return Optional.of(raw[offset++]);
-		}
-	}
-
-	private Sound(short[] raw) {
-		this.raw = raw;
-	}
-
 	public static void resetSounds() {
-		sounds.clear();
-	}
+		// Delete sound effect sources
+		stopSounds();
 
-	public static void loadSound(String key, InputStream in, String pack) {
-		try {
-			AudioInputStream ain = AudioSystem.getAudioInputStream(in);
-			AudioFormat format = ain.getFormat();
-			DataLine.Info info = new DataLine.Info(Clip.class, format);
-
-			if (format.getEncoding() != AudioFormat.Encoding.PCM_SIGNED ||
-				format.getChannels() > 2 || format.getSampleRate() != 44100 ||
-				format.getSampleSizeInBits() != 16) {
-				Logging.RESOURCEHANDLER_SOUND.error("Unsupported audio format of file \"{}\" in pack \"{}\": {}",
-					key, pack, format);
-			}
-
-			if (!AudioSystem.isLineSupported(info)) {
-				Logging.RESOURCEHANDLER_SOUND.error("ERROR: Audio format of file \"{}\" in pack \"{}\" is not supported: {}", key, pack, AudioSystem.getAudioFileFormat(in));
-
-				Logging.RESOURCEHANDLER_SOUND.error("Supported audio formats:");
-				Logging.RESOURCEHANDLER_SOUND.error("-source:");
-				Line.Info[] sinfo = AudioSystem.getSourceLineInfo(info);
-				Line.Info[] tinfo = AudioSystem.getTargetLineInfo(info);
-				for (Line.Info value : sinfo) {
-					if (value instanceof DataLine.Info) {
-						DataLine.Info dataLineInfo = (DataLine.Info) value;
-						AudioFormat[] supportedFormats = dataLineInfo.getFormats();
-						for (AudioFormat af : supportedFormats)
-							Logging.RESOURCEHANDLER_SOUND.error(af);
-					}
-				}
-				Logging.RESOURCEHANDLER_SOUND.error("-target:");
-				for (int i = 0; i < tinfo.length; i++) {
-					if (tinfo[i] instanceof DataLine.Info) {
-						DataLine.Info dataLineInfo = (DataLine.Info) tinfo[i];
-						AudioFormat[] supportedFormats = dataLineInfo.getFormats();
-						for (AudioFormat af : supportedFormats)
-							Logging.RESOURCEHANDLER_SOUND.error(af);
-					}
-				}
-
-				return;
-			}
-
-			ByteArrayOutputStream out = new ByteArrayOutputStream();
-			byte[] buf = new byte[8192];
-			int length;
-			while ((length = ain.read(buf)) != -1) {
-				out.write(buf, 0, length);
-			}
-			short[] raw0 = new short[out.size()/2];
-			ByteBuffer.wrap(out.toByteArray()).order(format.isBigEndian() ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN)
-				.asShortBuffer().get(raw0);
-			short[] raw1;
-			if (format.getChannels() == 1) {
-				raw1 = new short[raw0.length * 2];
-				for (int i = 0; i < raw0.length; ++i) {
-					raw1[i * 2] = raw0[i];
-					raw1[i * 2 + 1] = raw0[i];
-				}
-			} else if (format.getChannels() != 2) { // This should not be executed.
-				Logging.RESOURCEHANDLER_SOUND.error(
-					"Audio source \"{}\" in pack \"{}\" is neither mono nor stereo, which is not supported.",
-					key, pack);
-				return;
-			} else {
-				raw1 = raw0;
-			}
-
-			sounds.put(key, new Sound(raw1));
-		} catch (UnsupportedAudioFileException | IOException e) {
-			CrashHandler.errorHandle(e, new CrashHandler.ErrorInfo("Audio Could not Load", CrashHandler.ErrorInfo.ErrorType.REPORT,
-				String.format("Could not load audio: %s in pack: %s", key, pack)));
-		}
-	}
-
-	/**
-	 * Recommend {@link #play(String)} and {@link #loop(String, int)}.
-	 */
-	@Nullable
-	public static Sound getSound(String key) {
-		return sounds.get(key);
-	}
-
-	/**
-	 * This method does safe check for {@link #play()}.
-	 */
-	public static void play(String key) {
-		Sound sound = sounds.get(key);
-		if (sound != null) sound.play();
-	}
-
-	/**
-	 * This method does safe check for {@link #loop(int)}.
-	 */
-	public static void loop(String key, int count) {
-		Sound sound = sounds.get(key);
-		if (sound != null) sound.loop(count);
-	}
-
-	public static void tick() {
-		dataLine.start();
-		// internalBufferSize - dataLine.available() == used buffer
-		// Proceed data and then buffer into the data line.
-		// For 2/16/44100, 2940 bytes would be proceeded per tick.
-		if (internalBufferSize - dataLine.available() > MAX_BUFFER_SIZE) return;
-		int available = Math.min(dataLine.available(), MAX_BUFFER_SIZE) / 2; // in 16bit (short)
-		if (available <= 0) return; // Skips tick if buffer is large causing latency
-		byte[] buf = new byte[available * 2];
-		short[] bufShort = new short[available];
-		while (available > 0) {
-			/* Audio Mixing Algorithm
-			 * Reference Article: https://stackoverflow.com/a/25102339
-			 * It is pointed out that, non-linear mixing algorithms are not the correct ways to perform mixing,
-			 * but it should be instead handled by (dynamic range) compression.
-			 * For now, C = sum{U_i} / n is not enough, but compression should be applied.
-			 *
-			 * It is noticed that for the quiet sounds, the sounds become quieter when mixed, even overall.
-			 * So, an upward compression is required. We now define a quiet sound to be a signal smaller than
-			 * a one-fourth of the maximum value.
-			 * For each quiet signal, we gain an upward compression factor and finally multiplied altogether to the
-			 * resultant value. And we can get the factor by a non-linear equation:
-			 *   F = log2((D-U)/D+1)+1, where F is the factor, D is the one-fourth value, U is the signal value.
-			 * Note that U ∈ [0, D), (D-U)/D ∈ (0, 1], F ∈ (1, 2].
-			 * But we cannot have this too big, so we make this into F^(1/3), where 2^(1/3) is approximately 1.26.
-			 * This can make sure that the factor would not go great.
-			 * Then, make sure that the factor cannot overflow the value,
-			 *   G = sqrt(product{F_i}),
-			 * as a final factor, would then be used.
-			 *
-			 * Finally, if the value really goes close to the maximum value even overflow, like 0.9 of the maximum value,
-			 * we can then apply an ultimate equation:
-			 *   H = (J) / (J + 1) * E,
-			 * where H is the value to add with the cut value (0.9 of the maximum), J is the exceeded value and
-			 * E is the certain amount smaller than 0.1 of the maximum, say 0.05 of it here.
-			 * We can get a compressed sound and also limited from the maximum, with 0.95x of the maximum.
-			 */
-
-			int n = 0;
-			int sum = 0;
-			double factor = 1;
-			for (Iterator<AudioPointer> iterator = pointers.iterator(); iterator.hasNext(); ) {
-				AudioPointer pointer = iterator.next();
-				Optional<Short> d = pointer.getData();
-				if (!d.isPresent()) iterator.remove();
-				else {
-					int val = d.get(); // Signed
-					int net = Math.abs(val); // Bounds are halved for absolute of signed value
-					if (net < 8192)
-						factor *= Math.pow(Math.log1p((8192 - net) / 8192D) / Math.log(2) + 1, 1D/3);
-					sum += val + 32768; // Turning to unsigned
-					n++;
-				}
-			}
-
-			if (n == 0) break; // No more data to be written at the moment
-			double val = (double) sum / n - 32768; // To signed
-			val *= Math.sqrt(factor);
-			double net = Math.abs(val); // Bounds are halved for absolute of signed value
-			if (net > 32768*.9D) {
-				val = (32768*.9D + ((net - 32768*.9D) / (net - 32768*.9D + 1) * 32768/10D)) * Math.signum(val);
-			}
-
-			// val should be between -32768 and 32767 exclusively
-			bufShort[bufShort.length - available] = (short) val;
-			available--;
+		// Delete loaded sfx buffers.
+		for (int buffer : sfxBuffers.values()) {
+			alDeleteBuffers(buffer);
 		}
 
-		ByteBuffer.wrap(buf).asShortBuffer().put(bufShort);
-		dataLine.write(buf, 0, buf.length);
+		sfxBuffers.clear();
+
+		// Delete music source
+		stopMusic();
+
+		// Delete music buffers
+		for (int buffer : musicBuffers.values()) {
+			alDeleteBuffers(buffer);
+		}
+
+		musicBuffers.clear();
 	}
 
-	public void play() {
-		if (!(boolean) Settings.get("sound")) return;
-		pointers.add(new AudioPointer());
-	}
+	public static void cleanup() {
+		resetSounds();
 
-	/** @deprecated no longer supported, but reserved for future implementation. */
-	@Deprecated
-	public void loop(int count) {}
+		// Destroy OpenAL.
+		alcMakeContextCurrent(NULL);
+		alcDestroyContext(context);
+		alcCloseDevice(device);
+
+		System.out.println("[Sound] OpenAL de-initialized successfully!");
+	}
 }

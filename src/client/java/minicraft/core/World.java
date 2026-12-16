@@ -1,6 +1,7 @@
 package minicraft.core;
 
 import minicraft.core.io.Settings;
+import minicraft.core.io.Sound;
 import minicraft.entity.furniture.Bed;
 import minicraft.entity.mob.Player;
 import minicraft.level.Level;
@@ -162,10 +163,12 @@ public class World extends Game {
 		}
 
 		Renderer.readyToRenderGameplay = true;
-
 		Renderer.signDisplayMenu = null;
-
 		PlayerDeathDisplay.shouldRespawn = true;
+
+		if (currentLevel == 3) {
+			Sound.playMusic("winter",true);
+		}
 
 		Logging.WORLD.trace("World initialized.");
 	}
@@ -220,6 +223,13 @@ public class World extends Game {
 		} else if (currentLevel == 5) {
 			AchievementsDisplay.setAchievement("minicraft.achievement.obsidian_dungeon", true);
 		}
+
+		// Set level music here
+		if (currentLevel == 3) {
+			Sound.playMusic("winter",true);
+		} else {
+			Sound.stopMusic();
+		}
 	}
 
 	/**
@@ -227,6 +237,7 @@ public class World extends Game {
 	 */
 	public static void onWorldExits() {
 		lastWorldExitTime = System.currentTimeMillis();
+		Sound.stopMusic();
 	}
 
 	public static long getLastWorldExitTime() {

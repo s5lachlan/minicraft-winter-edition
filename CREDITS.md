@@ -4,6 +4,12 @@ Original game by Markus "Notch" Persson.
 
 Minicraft Winter Edition by s5lachlan.
 
+Vorbis Loader: https://github.com/Marsman512/LWJGL-Vorbis-Loading-Example
+
+Winter SFX sources:
+- https://sounddino.com/en/effects/blizzard/
+- https://opengameart.org/content/42-snow-and-gravel-footsteps
+
 # Minicraft+ Revived credits:
 
 ### Former maintainers

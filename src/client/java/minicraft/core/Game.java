@@ -104,6 +104,9 @@ public class Game {
 
 		input = new InputHandler(Renderer.canvas);
 
+		// Initialize sound system
+		Sound.init();
+
 		ResourcePackDisplay.initPacks();
 		ResourcePackDisplay.reloadResources();
 
@@ -128,6 +131,8 @@ public class Game {
 		Initializer.launchWindow();
 		// Actually start the game.
 		Initializer.run();
+		// Cleanup sound system
+		Sound.cleanup();
 
 		Logging.GAMEHANDLER.debug("Main game loop ended; Terminating application...");
 		System.exit(0);

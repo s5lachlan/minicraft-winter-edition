@@ -3,11 +3,16 @@ plugins {
     id 'maven-publish'
 }
 
+// Project constants
+def gameName = "minicraft-winter-edition"
+def gameVersion = "2.3.0-dev2"
+def lwjglVersion = "3.4.3"
+
 allprojects {
     apply plugin: "java"
     apply plugin: "application"
 
-    version = "2.3.0-dev2"
+    version = gameVersion
 
     sourceCompatibility = 8
     [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
@@ -41,7 +46,7 @@ project(":common") {
 }
 
 project(":client") {
-    archivesBaseName = "minicraft-winter-edition"
+    archivesBaseName = gameName
 
     repositories {
         maven { url "https://plugins.gradle.org/m2/" }
@@ -57,6 +62,24 @@ project(":client") {
         implementation 'com.badlogicgames.gdx:gdx-box2d:1.11.0'
         implementation 'com.badlogicgames.gdx:gdx-controllers:1.9.13'
         implementation 'com.badlogicgames.jamepad:jamepad:2.0.20.0'
+        // LWJGL imports
+        implementation platform("org.lwjgl:lwjgl-bom:$lwjglVersion")
+        implementation "org.lwjgl:lwjgl"
+
+        implementation "org.lwjgl:lwjgl::natives-linux"
+        implementation "org.lwjgl:lwjgl::natives-windows"
+        implementation "org.lwjgl:lwjgl::natives-macos"
+
+        implementation "org.lwjgl:lwjgl-openal"
+        implementation "org.lwjgl:lwjgl-openal::natives-linux"
+        implementation "org.lwjgl:lwjgl-openal::natives-windows"
+        implementation "org.lwjgl:lwjgl-openal::natives-macos"
+
+        implementation "org.lwjgl:lwjgl-stb"
+        implementation "org.lwjgl:lwjgl-stb::natives-linux"
+        implementation "org.lwjgl:lwjgl-stb::natives-windows"
+        implementation "org.lwjgl:lwjgl-stb::natives-macos"
+
     }
 
     application {
@@ -66,7 +89,7 @@ project(":client") {
 
 project(":server") {
 
-    archivesBaseName = "minicraft-winter-edition-server"
+    archivesBaseName = "$gameName-server"
 
     dependencies {
         implementation project(":common")

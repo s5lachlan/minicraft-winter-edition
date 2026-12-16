@@ -15,17 +15,19 @@ Ever since the Air Wizard was defeated, the lands were peaceful, until one of hi
 
 ## Roadmap
 
-- [ ] Winter ambience
+- [X] Winter ambience
 - [X] Snow instead of grass
 - [X] Ability to shovel snow
 - [X] Snowy trees
 - [X] Winter-styled enemies
+- [X] OpenAL Sound System with Ogg Vorbis support
 - [X] Add ice that can be mined into water
 - [X] Water freezes back into ice
 - [X] Disable acorns, trees are now no longer renewable, break them wisely
 - [X] Days are now shorter, evenings are longer.
 - [ ] Add crafting descriptions
 - [ ] Add tool hotbar keys or a last item used key
+- [ ] Add a yeti monster that spawns rarely on the overworld and does tons of damage
 - [ ] Adjust Enemy HP as they die really easily
 - [ ] Remove old version checks and set version to 1.0.0
 - [ ] Create Ice Equipment, like an Ice Bow maybe.
@@ -53,7 +55,6 @@ Ever since the Air Wizard was defeated, the lands were peaceful, until one of hi
 - [X] Redo repository media to match Winter theme
 - [X] Remove world themes
 - [ ] Custom Logo utilizing the original font
-- [ ] Fix sound with OpenAL, miniaudi0 or some other way
 
 ## System Prerequisites
 
