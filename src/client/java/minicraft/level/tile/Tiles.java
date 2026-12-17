@@ -22,8 +22,6 @@ public final class Tiles {
 	/// Idea: to save tile names while saving space, I could encode the names in base 64 in the save file...^M
 	/// Then, maybe, I would just replace the id numbers with id names, make them all private, and then make a get(String) method, parameter is tile name.
 
-	public static ArrayList<String> oldids = new ArrayList<>();
-
 	private static HashMap<Short, Tile> tiles = new HashMap<>();
 
 	// Standard tile explosion blacklist
@@ -121,108 +119,11 @@ public final class Tiles {
 
 		for (short i = 0; i < 256; i++) {
 			if (tiles.get(i) == null) continue;
-			tiles.get(i).id = (short) i;
+			tiles.get(i).id = i;
 		}
 	}
 
-
-	static void add(int id, Tile tile) {
-		tiles.put((short) id, tile);
-		Logging.TILES.debug("Adding " + tile.name + " to tile list with id " + id);
-		tile.id = (short) id;
-	}
-
 	static {
-		for (int i = 0; i < 32768; i++)
-			oldids.add(null);
-
-		oldids.set(0, "grass");
-		oldids.set(1, "rock");
-		oldids.set(2, "water");
-		oldids.set(3, "flower");
-		oldids.set(4, "tree");
-		oldids.set(5, "dirt");
-		oldids.set(41, "white wool");
-		oldids.set(42, "red wool");
-		oldids.set(43, "blue wool");
-		oldids.set(45, "green wool");
-		oldids.set(127, "yellow wool");
-		oldids.set(56, "black wool");
-		oldids.set(6, "sand");
-		oldids.set(7, "cactus");
-		oldids.set(8, "hole");
-		oldids.set(9, "tree Sapling");
-		oldids.set(10, "cactus Sapling");
-		oldids.set(11, "farmland");
-		oldids.set(12, "wheat");
-		oldids.set(13, "lava");
-		oldids.set(14, "stairs Down");
-		oldids.set(15, "stairs Up");
-		oldids.set(17, "cloud");
-		oldids.set(30, "explode");
-		oldids.set(31, "Wood Planks");
-		oldids.set(33, "plank wall");
-		oldids.set(34, "stone wall");
-		oldids.set(35, "wood door");
-		oldids.set(36, "wood door");
-		oldids.set(37, "stone door");
-		oldids.set(38, "stone door");
-		oldids.set(39, "lava brick");
-		oldids.set(32, "Stone Bricks");
-		oldids.set(120, "Obsidian");
-		oldids.set(121, "Obsidian wall");
-		oldids.set(122, "Obsidian door");
-		oldids.set(123, "Obsidian door");
-		oldids.set(18, "hard Rock");
-		oldids.set(19, "iron Ore");
-		oldids.set(24, "Lapis");
-		oldids.set(20, "gold Ore");
-		oldids.set(21, "gem Ore");
-		oldids.set(22, "cloud Cactus");
-		oldids.set(16, "infinite Fall");
-
-		// Light/torch versions, for compatibility with before 1.9.4-dev3. (were removed in making dev3)
-		oldids.set(100, "grass");
-		oldids.set(101, "sand");
-		oldids.set(102, "tree");
-		oldids.set(103, "cactus");
-		oldids.set(104, "water");
-		oldids.set(105, "dirt");
-		oldids.set(107, "flower");
-		oldids.set(108, "stairs Up");
-		oldids.set(109, "stairs Down");
-		oldids.set(110, "Wood Planks");
-		oldids.set(111, "Stone Bricks");
-		oldids.set(112, "wood door");
-		oldids.set(113, "wood door");
-		oldids.set(114, "stone door");
-		oldids.set(115, "stone door");
-		oldids.set(116, "Obsidian door");
-		oldids.set(117, "Obsidian door");
-		oldids.set(119, "hole");
-		oldids.set(57, "white wool");
-		oldids.set(58, "red wool");
-		oldids.set(59, "blue wool");
-		oldids.set(60, "green wool");
-		oldids.set(61, "yellow wool");
-		oldids.set(62, "black wool");
-		oldids.set(63, "Obsidian");
-		oldids.set(64, "tree Sapling");
-		oldids.set(65, "cactus Sapling");
-
-		oldids.set(44, "torch grass");
-		oldids.set(40, "torch sand");
-		oldids.set(46, "torch dirt");
-		oldids.set(47, "torch wood planks");
-		oldids.set(48, "torch stone bricks");
-		oldids.set(49, "torch Obsidian");
-		oldids.set(50, "torch wool");
-		oldids.set(51, "torch red wool");
-		oldids.set(52, "torch blue wool");
-		oldids.set(53, "torch green wool");
-		oldids.set(54, "torch yellow wool");
-		oldids.set(55, "torch black wool");
-
 		explosionBlacklist = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
 			(short) 4, // Stairs Up
 			(short) 5, // Stairs Down
