@@ -19,6 +19,7 @@
 - [ ] Add tool hotbar keys or a last item used key
 - [ ] If a player respawns in survival mode, they should have a decrease in health that can be remedied later
 - [ ] Add a yeti monster that spawns rarely on the overworld and does tons of damage
+- [ ] Make zombies infectious perhaps. If a zombie hurts you, you get a disease that slowly makes you turn into a zombie.
 - [X] Adjust Enemy HP as they die really easily
 - [ ] Remove old version checks and set version to 1.0.0
 - [ ] Create Ice Equipment, like an Ice Bow maybe.
@@ -45,6 +46,7 @@
 - [X] Redo repository media to match Winter theme
 - [X] Remove world themes
 - [ ] Custom Logo utilizing the original font
+- [ ] Add a recipe that allows you to combine pebbles to make a sharp flint and then craft the adze with that
 
 Planned tool ideas:
 - Quests and achievements should be removed and redone from the ground up, a lot of things need to be gutted or removed because they're not going to fit

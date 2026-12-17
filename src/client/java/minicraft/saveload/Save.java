@@ -64,7 +64,7 @@ public class Save {
 	// Used to indent the .json files
 	private static final int indent = 4;
 
-	public static String extension = ".miniplussave";
+	public static String extension = ".miniwintersave";
 
 	List<String> data;
 
