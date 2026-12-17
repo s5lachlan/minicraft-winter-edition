@@ -28,7 +28,7 @@ public class GrassTuftTile extends Tile {
 
 	protected GrassTuftTile(String name) {
 		super(name, null);
-		maySpawn = true;
+		maySpawn = false;
 	}
 
 	@Override

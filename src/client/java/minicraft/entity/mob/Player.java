@@ -202,8 +202,8 @@ public class Player extends Mob implements ItemHolder, ClientTickable {
 		armorDamageBuffer = 0;
 		stamina = maxStamina;
 		hunger = maxHunger;
-
-		hungerStamCnt = maxHungerStams[Settings.getIdx("diff")];
+		/// Difficulty removed.
+		hungerStamCnt = maxHungerStams[2];
 		stamHungerTicks = maxHungerTicks;
 
 		if (previousInstance != null) {
@@ -383,8 +383,8 @@ public class Player extends Mob implements ItemHolder, ClientTickable {
 				if (stamina < maxStamina) stamina++; // Recharge one stamina bolt per "charge".
 			}
 		}
-
-		int diffIdx = Settings.getIdx("diff");
+		/// Difficulty removed.
+		int diffIdx = 2;
 
 		if (hunger < 0) hunger = 0; // Error correction
 

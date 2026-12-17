@@ -1,8 +1,9 @@
 package minicraft.entity.mob;
 
-import minicraft.core.io.Settings;
 import minicraft.gfx.SpriteLinker.LinkedSprite;
 import minicraft.item.Items;
+
+import static minicraft.core.Difficulty.zombieBaseHealth;
 
 public class Zombie extends EnemyMob {
 	private static LinkedSprite[][][] sprites = new LinkedSprite[][][] {
@@ -17,13 +18,12 @@ public class Zombie extends EnemyMob {
 	 * @param lvl Zombie's level.
 	 */
 	public Zombie(int lvl) {
-		super(lvl, sprites, 5, 100);
+		super(lvl, sprites, zombieBaseHealth, true, 100, defaultRwTime, defaultRwChance);
 	}
 
 	public void die() {
-		if (Settings.get("diff").equals("minicraft.settings.difficulty.easy")) dropItem(2, 4, Items.get("cloth"));
-		if (Settings.get("diff").equals("minicraft.settings.difficulty.normal")) dropItem(1, 3, Items.get("cloth"));
-		if (Settings.get("diff").equals("minicraft.settings.difficulty.hard")) dropItem(1, 2, Items.get("cloth"));
+		/// Difficulty removed.
+		dropItem(1, 2, Items.get("cloth"));
 
 		if (random.nextInt(60) == 2) {
 			level.dropItem(x, y, Items.get("iron"));

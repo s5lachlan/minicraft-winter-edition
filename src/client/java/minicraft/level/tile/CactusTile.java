@@ -58,15 +58,8 @@ public class CactusTile extends Tile {
 	public void bumpedInto(Level level, int x, int y, Entity entity) {
 		if (!(entity instanceof Mob)) return;
 		Mob m = (Mob) entity;
-		if (Settings.get("diff").equals("minicraft.settings.difficulty.easy")) {
-			m.hurt(this, x, y, 1);
-		}
-		if (Settings.get("diff").equals("minicraft.settings.difficulty.normal")) {
-			m.hurt(this, x, y, 1);
-		}
-		if (Settings.get("diff").equals("minicraft.settings.difficulty.hard")) {
-			m.hurt(this, x, y, 2);
-		}
+		/// Difficulty removed.
+		m.hurt(this, x, y, 2);
 	}
 
 	public boolean tick(Level level, int xt, int yt) {

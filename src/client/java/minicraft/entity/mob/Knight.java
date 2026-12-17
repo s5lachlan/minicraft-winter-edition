@@ -21,13 +21,9 @@ public class Knight extends EnemyMob {
 	}
 
 	public void die() {
-		if (Settings.get("diff").equals("minicraft.settings.difficulty.easy"))
-			dropItem(1, 3, Items.get("shard"));
-		else
-			dropItem(0, 2, Items.get("shard")
-			);
-
-		if (random.nextInt(24 / lvl / (Settings.getIdx("diff") + 1)) == 0)
+		dropItem(0, 2, Items.get("shard"));
+		/// Difficulty removed.
+		if (random.nextInt(24 / lvl / 3) == 0)
 			dropItem(1, 1, Items.get("key"));
 
 		super.die();

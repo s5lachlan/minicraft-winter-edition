@@ -9,23 +9,24 @@ but some sections are changed to compliant this project.
 
 ## [2.3.0 Winter Fork]
 
-- Analytics removed
-- Added snow and ice tiles
-- Added twigs, pebbles and grass tufts
-- Added snowballs
-- Added the Adze which is now required to break trees, it is crafted by tieing pebbles to sticks using grass tufts
-- Rock tools are now more expensive
-- Disabled the generation of sand
-- Restrict difficulty to hard, though a "Winter Edition" difficulty is planned (very very hard)
-- Removed world themes (because this is Winter Edition)
-- Set hardcore as recommended mode (other modes are fine but Hardcore is how you're supposed to play)
-- Changed background colour from black to a dark turquoise
+- Analytics removed.
+- Added snow and ice tiles.
+- Added twigs, pebbles and grass tufts.
+- Added snowballs.
+- Added the Adze which is now required to break trees, it is crafted by tieing pebbles to sticks using grass tufts.
+- Rock tools are now more expensive.
+- Disabled the generation of sand.
+- Restrict difficulty to hard, though a "Winter Edition" difficulty is planned (very very hard).
+- Removed world themes (because this is Winter Edition).
+- Set hardcore as recommended mode (other modes are fine but Hardcore is how you're supposed to play).
+- Changed background colour from black to a dark turquoise.
 - Disabled acorns dropping from trees. Trees are no longer a renewable resource.
 - Recolour ice to a lighter colour than water.
 - Added cracked ice for now to be added and utilized later.
-- Grass has a 1/150 chance of becoming Snow
-- Water has a 1/100 chance of becoming Ice
-- Evenings are now longer and happen sooner
+- Grass has a 1/150 chance of becoming Snow.
+- Water has a 1/100 chance of becoming Ice.
+- Evenings are now longer and happen sooner.
+- OpenAL Sound System added, fixing a bug on Linux where sound wouldn't play.
 
 ## [2.3.0]
 

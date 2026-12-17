@@ -6,6 +6,8 @@ import minicraft.entity.Arrow;
 import minicraft.gfx.SpriteLinker.LinkedSprite;
 import minicraft.item.Items;
 
+import static minicraft.core.Difficulty.skeletonBaseHealth;
+
 public class Skeleton extends EnemyMob {
 	private static LinkedSprite[][][] sprites = new LinkedSprite[][][] {
 		Mob.compileMobSpriteAnimations(0, 0, "skeleton"),
@@ -22,7 +24,7 @@ public class Skeleton extends EnemyMob {
 	 * @param lvl The skeleton's level.
 	 */
 	public Skeleton(int lvl) {
-		super(lvl, sprites, 6, true, 100, 45, 200);
+		super(lvl, sprites, skeletonBaseHealth, true, 100, 45, 200);
 
 		arrowtime = 500 / (lvl + 5);
 		artime = arrowtime;
@@ -52,7 +54,8 @@ public class Skeleton extends EnemyMob {
 	public void die() {
 		int[] diffrands = { 20, 20, 30 };
 		int[] diffvals = { 13, 18, 28 };
-		int diff = Settings.getIdx("diff");
+		/// Difficulty removed.
+		int diff = 2;
 
 		int count = random.nextInt(3 - diff) + 1;
 		int bookcount = random.nextInt(1) + 1;

@@ -97,7 +97,6 @@ public class Sound {
 
 	// Plays music
 	public static void playMusic(String key, boolean loop) {
-		if (!(boolean) Settings.get("sound")) return;
 
 		if (musicBuffers.get(key) == null) {
 			System.out.println("Could not play music: " + key );
@@ -115,6 +114,9 @@ public class Sound {
 		if (loop) alSourcei(music, AL_LOOPING, AL_TRUE);
 
 		alSourcePlay(music);
+
+		// Pause music if sound is disabled and then when sound is re-enabled it'll simply unpause.
+		if (!(boolean) Settings.get("sound")) alSourcePause(music);
 	}
 
 	public static void stopMusic() {
@@ -183,7 +185,6 @@ public class Sound {
 			);
 
 			if (state == AL_STOPPED) {
-				System.out.println("Ended source " + source);
 				alDeleteSources(source);
 				sfx.remove();
 			}

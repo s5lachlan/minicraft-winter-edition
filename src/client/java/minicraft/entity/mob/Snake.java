@@ -20,16 +20,17 @@ public class Snake extends EnemyMob {
 	@Override
 	protected void touchedBy(Entity entity) {
 		if (entity instanceof Player) {
-			int damage = lvl + Settings.getIdx("diff");
+			/// Difficulty removed.
+			int damage = lvl + 2;
 			((Player) entity).hurt(this, damage);
 		}
 	}
 
 	public void die() {
-		int num = Settings.get("diff").equals("minicraft.settings.difficulty.hard") ? 1 : 0;
-		dropItem(num, num + 1, Items.get("scale"));
-
-		if (random.nextInt(24 / lvl / (Settings.getIdx("diff") + 1)) == 0)
+		/// Difficulty removed.
+		dropItem(1, 2, Items.get("scale"));
+		/// Difficulty removed.
+		if (random.nextInt(24 / lvl / 3) == 0)
 			dropItem(1, 1, Items.get("key"));
 
 		super.die();

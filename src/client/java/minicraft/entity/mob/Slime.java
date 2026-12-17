@@ -7,6 +7,8 @@ import minicraft.gfx.Screen;
 import minicraft.gfx.SpriteLinker.LinkedSprite;
 import minicraft.item.Items;
 
+import static minicraft.core.Difficulty.slimeBaseHealth;
+
 public class Slime extends EnemyMob {
 	private static LinkedSprite[][][] sprites = new LinkedSprite[][][] {
 		new LinkedSprite[][] { Mob.compileSpriteList(0, 0, 2, 2, 0, 2, "slime") },
@@ -22,7 +24,7 @@ public class Slime extends EnemyMob {
 	 * @param lvl Slime's level.
 	 */
 	public Slime(int lvl) {
-		super(lvl, sprites, 1, true, 50, 60, 40);
+		super(lvl, sprites, slimeBaseHealth, false, 50, 60, 40);
 	}
 
 	@Override
@@ -70,7 +72,8 @@ public class Slime extends EnemyMob {
 	}
 
 	public void die() {
-		dropItem(1, Game.isMode("minicraft.settings.mode.score") ? 2 : 4 - Settings.getIdx("diff"), Items.get("slime"));
+		/// Difficulty removed.
+		dropItem(1, 2, Items.get("slime"));
 
 		super.die(); // Parent death call
 	}

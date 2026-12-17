@@ -34,13 +34,8 @@ public class DeathChest extends Chest {
 		this.sprite = normalSprite;
 
 		/// Set the expiration time based on the world difficulty.
-		if (Settings.get("diff").equals("minicraft.settings.difficulty.easy")) {
-			time = 450 * Updater.normSpeed;
-		} else if (Settings.get("diff").equals("minicraft.settings.difficulty.normal")) {
-			time = 300 * Updater.normSpeed;
-		} else if (Settings.get("diff").equals("minicraft.settings.difficulty.hard")) {
-			time = 150 * Updater.normSpeed;
-		}
+		/// Difficulty removed.
+		time = 150 * Updater.normSpeed;
 	}
 
 	public DeathChest(Player player) {

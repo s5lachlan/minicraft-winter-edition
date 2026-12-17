@@ -15,9 +15,6 @@ public final class Settings {
 
 	static {
 		options.put("fps", new RangeEntry("minicraft.settings.fps", 10, 300, getDefaultRefreshRate())); // Has to check if the game is running in a headless mode. If it doesn't set the fps to 60
-		// TODO: Add a new difficulty called "Winter Edition" and replace hard with it.
-		options.put("diff", new ArrayEntry<>("minicraft.settings.difficulty", "minicraft.settings.difficulty.hard"));
-		options.get("diff").setSelection(1);
 		options.put("mode", new ArrayEntry<>("minicraft.settings.mode", "minicraft.settings.mode.hardcore", "minicraft.settings.mode.survival", "minicraft.settings.mode.creative", "minicraft.settings.mode.score"));
 
 		options.put("scoretime", new ArrayEntry<>("minicraft.settings.scoretime", 10, 20, 40, 60, 120));

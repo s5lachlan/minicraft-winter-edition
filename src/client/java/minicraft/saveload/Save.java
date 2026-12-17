@@ -215,7 +215,9 @@ public class Save {
 		data.add(Settings.getIdx("mode") + (Game.isMode("minicraft.settings.mode.score") ? ";" + Updater.scoreTime + ";" + Settings.get("scoretime") : ""));
 		data.add(String.valueOf(Updater.tickCount));
 		data.add(String.valueOf(Updater.gameTime));
-		data.add(String.valueOf(Settings.getIdx("diff")));
+		/// Difficulty removed. Was Settings.getIdx("diff"). Index 5.
+		data.add(String.valueOf(2));
+
 		data.add(String.valueOf(AirWizard.beaten));
 		data.add(String.valueOf(Settings.get("quests")));
 		data.add(String.valueOf(Settings.get("tutorials")));

@@ -49,6 +49,8 @@ import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 
+import static minicraft.core.Difficulty.mobCapMultiplier;
+
 public class Level {
 	private final Random random;
 
@@ -135,7 +137,8 @@ public class Level {
 	}
 
 	private void updateMobCap() {
-		maxMobCount = 150 + 150 * Settings.getIdx("diff");
+		/// Difficulty removed.
+		maxMobCount = 150 + 150 * mobCapMultiplier;
 		if (depth == 1) maxMobCount /= 2;
 		if (depth == 0 || depth == -4 || depth == -5) maxMobCount = maxMobCount * 2 / 3;
 	}

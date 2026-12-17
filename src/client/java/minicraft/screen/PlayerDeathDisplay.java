@@ -3,6 +3,7 @@ package minicraft.screen;
 import minicraft.core.Game;
 import minicraft.core.World;
 import minicraft.core.io.Localization;
+import minicraft.entity.mob.Player;
 import minicraft.gfx.MinicraftImage;
 import minicraft.gfx.Point;
 import minicraft.saveload.Save;

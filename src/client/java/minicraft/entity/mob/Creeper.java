@@ -15,6 +15,8 @@ import minicraft.item.Items;
 import java.util.ArrayList;
 import java.util.List;
 
+import static minicraft.core.Difficulty.creeperBaseHealth;
+
 public class Creeper extends EnemyMob {
 	private static LinkedSprite[][][] sprites = new LinkedSprite[][][] {
 		new LinkedSprite[][] { Mob.compileSpriteList(0, 0, 2, 2, 0, 2, "creeper") },
@@ -31,7 +33,7 @@ public class Creeper extends EnemyMob {
 	private boolean fuseLit = false;
 
 	public Creeper(int lvl) {
-		super(lvl, sprites, 10, 50);
+		super(lvl, sprites, creeperBaseHealth, 50);
 	}
 
 	@Override
@@ -96,7 +98,8 @@ public class Creeper extends EnemyMob {
 						int distx = Math.abs(mob.x - x);
 						int disty = Math.abs(mob.y - y);
 						float distDiag = (float) Math.sqrt(distx * distx + disty * disty);
-						mob.hurt(this, (int) (lvlDamage * (1 / (distDiag + 1)) + Settings.getIdx("diff")));
+						/// Difficulty removed.
+						mob.hurt(this, (int) (lvlDamage * (1 / (distDiag + 1)) + 2));
 					} else if (entity instanceof Spawner) {
 						spawners.add(entity);
 					}
@@ -164,7 +167,8 @@ public class Creeper extends EnemyMob {
 
 	public void die() {
 		// Only drop items if the creeper has not exploded
-		if (!fuseLit) dropItem(1, 4 - Settings.getIdx("diff"), Items.get("Gunpowder"));
+		/// Difficulty removed.
+		if (!fuseLit) dropItem(1, 2, Items.get("Gunpowder"));
 		super.die();
 	}
 }

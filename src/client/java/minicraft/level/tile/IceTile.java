@@ -18,7 +18,7 @@ public class IceTile extends Tile {
 
 	protected IceTile(String name) {
 		super(name, sprite);
-		maySpawn = true;
+		maySpawn = false;
 	}
 
 	@Override

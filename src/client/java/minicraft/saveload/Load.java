@@ -553,6 +553,9 @@ public class Load {
 	}
 
 	private void loadGame(String filename) {
+		// Load game pops information from the data variable.
+		// The index of what it popped are in the number of data.remove calls
+
 		loadFromFile(location + filename + extension);
 
 		worldVer = new Version(data.remove(0)); // Gets the world version
@@ -574,11 +577,8 @@ public class Load {
 			Updater.gameTime = 65000; // Prevents time cheating.
 		}
 
-		int diffIdx = Integer.parseInt(data.remove(0));
-		if (worldVer.compareTo(new Version("1.9.3-dev3")) < 0)
-			diffIdx--; // Account for change in difficulty
-
-		Settings.setIdx("diff", diffIdx);
+		// Get difficulty just do nothing with it
+		data.remove(0);
 
 		AirWizard.beaten = Boolean.parseBoolean(data.remove(0));
 

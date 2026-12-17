@@ -84,9 +84,6 @@ public class RockTile extends Tile {
 			int stone = 1;
 			if (dropCoal) {
 				int coal = 1;
-				if (!Settings.get("diff").equals("minicraft.settings.difficulty.hard")) {
-					coal += 1;
-				}
 
 				level.dropItem((x << 4) + 8, (y << 4) + 8, 0, coal, Items.get("Coal"));
 			}

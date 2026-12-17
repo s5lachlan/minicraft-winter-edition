@@ -80,7 +80,7 @@ public class OptionsWorldDisplay extends Display {
 	}
 
 	private List<ListEntry> getEntries() {
-		return new ArrayList<>(Arrays.asList(Settings.getEntry("diff"),
+		return new ArrayList<>(Arrays.asList(
 			Settings.getEntry("fps"),
 			Settings.getEntry("sound"),
 			Settings.getEntry("autosave"),

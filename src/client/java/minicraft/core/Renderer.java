@@ -225,7 +225,8 @@ public class Renderer extends Game {
 	private static void renderGui() {
 		// Snow overlay
 		// TODO: Make this better as currently one could confuse it for fog, for example.
-		if (player.getLevel().depth == 0)
+
+		if (player.getLevel() != null && player.getLevel().depth == 0)
 			screen.fillRect(0,0,Screen.w,Screen.h,Color.WHITE,0.5f);
 
 		// This draws the black square where the selected item would be if you were holding it
