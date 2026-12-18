@@ -74,11 +74,13 @@ public class TitleDisplay extends Display {
 
 		LocalDateTime time = LocalDateTime.now();
 		if (time.getMonth() == Month.DECEMBER && time.getDayOfMonth() == 19)
-			rand = 1;
+			rand = 1; // Minicraft's birthday
 		else if (time.getMonth() == Month.JUNE && time.getDayOfMonth() == 1)
-			rand = 2;
+			rand = 2; // Notch's birthday
+		else if (time.getMonth() == Month.DECEMBER && time.getDayOfMonth() == 25)
+			rand = 3; // Christmas
 		else
-			rand = random.nextInt(splashes.length - 3) + 3;
+			rand = random.nextInt(splashes.length - 4) + 4;
 
 
 		World.levels = new Level[World.levels.length];
@@ -161,37 +163,41 @@ public class TitleDisplay extends Display {
 		"Secret Splash!",
 		"Happy birthday, Minicraft!",
 		"Happy birthday, Notch!",
+		"Merry Christmas!",
 		// These two above have id specific functionality. Don't move or remove them.
 		"Also check out PlayMinicraft.com!",
+		"Also check out Don't Starve!",
+		"A permafrost adventure awaits!",
 		"Notch is Awesome!",
-		"Dillyg10 was cool as ice",
-		"Shylor is a legend",
-		"Chris J was great with portals",
-		"AntVenom loved cows, but drank soy",
+		"Dillyg10 is frozen!",
+		"Shylor is a legend!",
+		"Chris J vanished!",
+		"Punctual.",
+		"AntVenom loved ice cold soy!",
 		"Keep calm",
+		"Stay warm",
 		"Only you remain",
 		"Java is the worst",
 		"It's dark out there, I'm scared...",
 		"I'm cold...",
-		"I can barely feel my legs.",
-		"Tell him that... I...",
+		"I can barely feel my legs!",
 		"We don't have enough food.",
 		"I think it's over.",
 		"We'll get through this, I promise.",
-		"Heaven is real, right?",
+		"Santa is real, right?",
 		"He will guide us through this mess.",
 		"Beware of the Yeti",
 		"There's my wife, in a block of ice!",
-		"Goodbye, my friends.",
+		"My friends are all frozen!",
 		"What the hell is an Adze?!?",
-		"You've gone insane.",
-		"Punching trees bare-handed, again?!?",
+		"You've gone insane",
+		"Punching trees bare-handed again?",
 		"I'm starving.",
-		"God, it's cold. God, it's cold.",
+		"I'm freezing!",
 		"My hands have turned black",
 		"Life itself suspended by a thread",
 		"One down, one to go...",
-		"Why?",
+		"Why...",
 		"That guy is such a sly fox!",
 		"One truth prevails!",
 		"Awful",
@@ -201,8 +207,5 @@ public class TitleDisplay extends Display {
 		"Okay...",
 		"They were too redundant",
 		"Echoed whispers...",
-		"Of knights and men",
-		"Death before dishonor!",
-		"Die like a man.",
 	};
 }

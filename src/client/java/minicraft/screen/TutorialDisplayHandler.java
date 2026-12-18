@@ -212,11 +212,6 @@ public class TutorialDisplayHandler {
 				screen.drawAxisLine(xPadding, yPadding + lines.length * 8 + 7, 0, textWidth + 8, Color.WHITE); // right border
 				screen.drawAxisLine(xPadding, yPadding, 1, lines.length * 8 + 8, Color.WHITE); // top border
 				screen.drawAxisLine(xPadding + lines.length * 8 + 7, yPadding, 1, lines.length * 8 + 8, Color.WHITE); // bottom border
-
-				int yPad = Screen.h/2 - (lines.length * 8)/2;
-				for (int i = 0; i < lines.length; i++) {
-					Font.drawCentered(lines[i], screen, yPad + 8 * i, Color.WHITE);
-				}
 			} else {
 				Menu menu = new Menu.Builder(true, 0, RelPos.RIGHT)
 					.setPositioning(new Point(Screen.w - 9, 9), RelPos.BOTTOM_LEFT)

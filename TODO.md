@@ -45,6 +45,11 @@
 - [ ] Temperature bar that decreases if you aren't near a campfire or source of warmth and other temperature mechanics
 - [X] Redo repository media to match Winter theme
 - [X] Remove world themes
+- [ ] Make dead/dormant trees
+- [ ] Add main menu music
+- [ ] Add a frozen corpse that when interacted with, you get to read a survivor's log. One on each map.
+- [ ] Small island mode? Special infinite tree that drops acorns to make more infinite trees, tiny island
+      surrounded by ice, goal is to increase the size of the island. Maybe for a diff minicraft mod ig.
 - [ ] Custom Logo utilizing the original font
 - [ ] Add a recipe that allows you to combine pebbles to make a sharp flint and then craft the adze with that
 - [ ] Each "level" should have a mini boss you are required to defeat before advancing to the next.
