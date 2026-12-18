@@ -187,7 +187,6 @@ public class WorldGenDisplay extends Display {
 				},
 
 				Settings.getEntry("size"),
-				Settings.getEntry("theme"),
 				Settings.getEntry("type"),
 				Settings.getEntry("quests"),
 				Settings.getEntry("tutorials"),

@@ -27,7 +27,6 @@ public final class Settings {
 		options.put("hwa", new BooleanEntry("minicraft.settings.opengl_hwa", !FileHandler.OS.contains("windows")));
 
 		options.put("size", new ArrayEntry<>("minicraft.settings.size", 128, 256, 512));
-		options.put("theme", new ArrayEntry<>("minicraft.settings.theme", "minicraft.settings.theme.normal"));
 		options.put("type", new ArrayEntry<>("minicraft.settings.type", "minicraft.settings.type.island", "minicraft.settings.type.box", "minicraft.settings.type.mountain", "minicraft.settings.type.irregular"));
 
 		// TODO localize these labels

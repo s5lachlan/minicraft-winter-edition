@@ -5,7 +5,7 @@ plugins {
 
 // Project constants
 def gameName = "minicraft-winter-edition"
-def gameVersion = "1.0.0-dev"
+def gameVersion = "1.0.0-dev1"
 def lwjglVersion = "3.4.3"
 
 allprojects {
