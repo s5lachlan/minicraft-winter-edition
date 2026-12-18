@@ -296,33 +296,15 @@ public class LevelGen {
 			}
 		}
 
-		if (!Settings.get("Theme").equals("minicraft.settings.theme.forest") && !Settings.get("Theme").equals("minicraft.settings.theme.plain")) {
-			for (int i = 0; i < w * h / 1200; i++) {
-				int x = random.nextInt(w);
-				int y = random.nextInt(h);
-				for (int j = 0; j < 200; j++) {
-					int xx = x + random.nextInt(15) - random.nextInt(15);
-					int yy = y + random.nextInt(15) - random.nextInt(15);
-					if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-						if (map.getTile(xx, yy) == Tiles.get("snow")) {
-							map.setTile(xx, yy, Tiles.get("tree"), 0);
-						}
-					}
-				}
-			}
-		}
-
-		if (!Settings.get("Theme").equals("minicraft.settings.theme.plain")) {
-			for (int i = 0; i < w * h / 400; i++) {
-				int x = random.nextInt(w);
-				int y = random.nextInt(h);
-				for (int j = 0; j < 200; j++) {
-					int xx = x + random.nextInt(15) - random.nextInt(15);
-					int yy = y + random.nextInt(15) - random.nextInt(15);
-					if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
-						if (map.getTile(xx, yy) == Tiles.get("snow")) {
-							map.setTile(xx, yy, Tiles.get("tree"), 0);
-						}
+		for (int i = 0; i < w * h / 1200; i++) {
+			int x = random.nextInt(w);
+			int y = random.nextInt(h);
+			for (int j = 0; j < 200; j++) {
+				int xx = x + random.nextInt(15) - random.nextInt(15);
+				int yy = y + random.nextInt(15) - random.nextInt(15);
+				if (xx >= 0 && yy >= 0 && xx < w && yy < h) {
+					if (map.getTile(xx, yy) == Tiles.get("snow")) {
+						map.setTile(xx, yy, Tiles.get("tree"), 0);
 					}
 				}
 			}

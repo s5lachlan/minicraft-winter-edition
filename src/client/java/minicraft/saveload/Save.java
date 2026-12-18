@@ -57,6 +57,7 @@ import java.util.List;
 import java.util.Map;
 
 public class Save {
+	// TODO: Rework saving and loading to require a defined index in a JSON like format instead of just loading data from a string
 
 	public String location = Game.gameDir;
 	File folder;
@@ -64,7 +65,7 @@ public class Save {
 	// Used to indent the .json files
 	private static final int indent = 4;
 
-	public static String extension = ".miniplussave";
+	public static String extension = ".miniwintersave";
 
 	List<String> data;
 
