@@ -47,6 +47,7 @@
 - [X] Remove world themes
 - [ ] Custom Logo utilizing the original font
 - [ ] Add a recipe that allows you to combine pebbles to make a sharp flint and then craft the adze with that
+- [ ] Each "level" should have a mini boss you are required to defeat before advancing to the next.
 
 Planned tool ideas:
 - Quests and achievements should be removed and redone from the ground up, a lot of things need to be gutted or removed because they're not going to fit
@@ -65,3 +66,8 @@ Planned tool ideas:
 
 Are these ideas perhaps getting a little too ambitious, though? I wonder if I should just make an entirely new game from the
 ground up by this point.
+
+Temperature:
+
+Temperature shouldn't be a constant annoyance, just an early game challenge you are meant to overcome.
+Once you fully cover yourself up in thick animal hide covering, you should never be able to freeze to death.
