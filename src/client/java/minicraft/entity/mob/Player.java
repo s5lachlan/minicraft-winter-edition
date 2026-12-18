@@ -114,7 +114,7 @@ public class Player extends Mob implements ItemHolder, ClientTickable {
 	private int hungerStamCnt, stamHungerTicks; // Tiers of hunger penalties before losing a burger.
 	private static final int maxHungerTicks = 400; // The cutoff value for stamHungerTicks
 	private static final int[] maxHungerStams = { 10, 7, 5 }; // TungerStamCnt required to lose a burger.
-	private static final int[] hungerTickCount = { 120, 30, 10 }; // Ticks before decrementing stamHungerTicks.
+	private static final int[] hungerTickCount = { 120, 30, 60 }; // Ticks before decrementing stamHungerTicks.
 	private static final int[] hungerStepCount = { 8, 3, 1 }; // Steps before decrementing stamHungerTicks.
 	private static final int[] minStarveHealth = { 5, 3, 0 }; // Min hearts required for hunger to hurt you.
 	private int stepCount; // Used to penalize hunger for movement.

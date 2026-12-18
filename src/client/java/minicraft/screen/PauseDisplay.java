@@ -38,6 +38,7 @@ public class PauseDisplay extends Display {
 
 		entries.add(new SelectEntry("minicraft.displays.pause.save", () -> {
 			Game.setDisplay(null);
+			Sound.unpauseMusic();
 			new Save(WorldSelectDisplay.getWorldName());
 		}));
 

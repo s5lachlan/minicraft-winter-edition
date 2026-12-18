@@ -9,6 +9,8 @@ My primary inspirations for creating this mod are Don't Starve and a game on the
 Check the [releases](https://github.com/s5lachlan/minicraft-winter-edition/releases) page to download the latest
 version, or older versions.
 
+**There currently are no released versions, if you compile from latest, there may be bugs. Wait until the mod's 1.0.0 release**
+
 ## The cold harsh winter is here
 
 Ever since the Air Wizard was defeated, the lands were peaceful, until one of his relatives took his place. Now the whole world is frozen over, and a new adventure awaits.

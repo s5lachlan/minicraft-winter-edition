@@ -15,6 +15,7 @@ import minicraft.entity.Spark;
 import minicraft.entity.furniture.Bed;
 import minicraft.entity.furniture.Chest;
 import minicraft.entity.furniture.Crafter;
+import minicraft.entity.furniture.DeadSurvivor;
 import minicraft.entity.furniture.DeathChest;
 import minicraft.entity.furniture.DungeonChest;
 import minicraft.entity.furniture.KnightStatue;
@@ -917,6 +918,8 @@ public class Load {
 				return new ObsidianKnight(0);
 			case "DyeVat":
 				return new Crafter(Crafter.Type.DyeVat);
+			case "DeadSurvivor":
+				return new DeadSurvivor();
 			default:
 				Logging.SAVELOAD.error("LOAD ERROR: Unknown or outdated entity requested: " + string);
 				return null;

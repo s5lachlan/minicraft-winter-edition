@@ -989,6 +989,9 @@ public class ResourcePackDisplay extends Display {
 					case "assets/books/game_guide.txt":
 						BookData.storylineGuide = () -> book;
 						break;
+					case "assets/books/dead_survivor.txt":
+						BookData.deadSurvivor = () -> book;
+						break;
 				}
 			} catch (IOException e) {
 				Logging.RESOURCEHANDLER_LOCALIZATION.debug(e, "Unable to load book: {} in pack : {}", path, pack.name);

@@ -7,6 +7,7 @@ import minicraft.core.io.Settings;
 import minicraft.entity.Entity;
 import minicraft.entity.ItemEntity;
 import minicraft.entity.furniture.Chest;
+import minicraft.entity.furniture.DeadSurvivor;
 import minicraft.entity.furniture.DungeonChest;
 import minicraft.entity.furniture.Lantern;
 import minicraft.entity.furniture.Spawner;
@@ -203,9 +204,18 @@ public class Level {
 		if (level < 0)
 			generateSpawnerStructures();
 
-		if (level == 0)
+		if (level == 0) {
 			generateVillages();
-
+			// Spawn 1 Dead Survivor
+			while (true) {
+				int x = random.nextInt(w);
+				int y = random.nextInt(h);
+				if (getTile(x, y) == Tiles.get("snow") && getTile(x, y + 1) == Tiles.get("ice") ) {
+					add(new DeadSurvivor(), x, y, true);
+					break;
+				}
+			}
+		}
 		if (level == -4)
 			generateDungeonStructures();
 
@@ -1102,6 +1112,7 @@ public class Level {
 		}
 	}
 
+	// TODO: Abandoned camping sites instead of villages maybe?
 	private void generateVillages() {
 		int lastVillageX = 0;
 		int lastVillageY = 0;
@@ -1116,7 +1127,7 @@ public class Level {
 				int y = random.nextInt(h);
 
 				// Makes sure the village isn't to close to the previous village
-				if (getTile(x, y) == Tiles.get("grass") && (Math.abs(x - lastVillageX) > 16 && Math.abs(y - lastVillageY) > 16)) {
+				if (getTile(x, y) == Tiles.get("snow") && (Math.abs(x - lastVillageX) > 16 && Math.abs(y - lastVillageY) > 16)) {
 					lastVillageX = x;
 					lastVillageY = y;
 

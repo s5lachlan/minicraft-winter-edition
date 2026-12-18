@@ -9,6 +9,7 @@ public class BookData {
 	public static BookItem.BookContent instructions;
 	public static BookItem.BookContent antVenomBook;
 	public static BookItem.BookContent storylineGuide;
+	public static BookItem.BookContent deadSurvivor;
 
 	public static void resetBooks() {
 		about = null;
@@ -16,6 +17,7 @@ public class BookData {
 		instructions = null;
 		antVenomBook = null;
 		storylineGuide = null;
+		deadSurvivor = null;
 	}
 
 	public static String loadBook(String content) {
