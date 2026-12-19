@@ -26,6 +26,16 @@ public class Inventory {
 		return new ArrayList<>(items);
 	}
 
+	/** Returns entire inventory as a string list */
+	public List<String> getInventoryStringList() {
+		List<String> InventoryData = new ArrayList<>();
+		for (int i = 0; i < this.invSize(); i++) {
+			InventoryData.add(this.get(i).getData());
+		}
+
+		return InventoryData;
+	}
+
 	public void clearInv() {
 		items.clear();
 	}

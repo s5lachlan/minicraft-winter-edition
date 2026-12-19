@@ -33,6 +33,7 @@
 - [ ] Make passive mobs attack you
 - [ ] Remove passive mobs like cows and pigs that wouldn't survive in this climate
 - [ ] Make farming impossible due to the climate
+- [ ] Make an ice nest where there are tiles of ice and in the middle is a boss trapped in a block of ice that when you melt with a campfire, he spawns and you get to fight him, and maybe this is the boss that drops the key to the underground
 - [ ] Stepping on ice lowers your temperature greatly
 - [ ] Swimming in water lowers your temperature greatly
 - [ ] Add some festive items like candy canes that greatly replenish health but are dungeon loot, presents, etc, but do not go overboard on them
@@ -53,6 +54,9 @@
 - [ ] Custom Logo utilizing the original font
 - [ ] Add a recipe that allows you to combine pebbles to make a sharp flint and then craft the adze with that
 - [ ] Each "level" should have a mini boss you are required to defeat before advancing to the next.
+
+Migrations:
+- New world versions should be handled with migrations, if loading an old world version, go to the migration class and apply the migrations to the world, upgrading it in a easier step rather than having loads of version checks in saving and loading.
 
 Planned tool ideas:
 - Quests and achievements should be removed and redone from the ground up, a lot of things need to be gutted or removed because they're not going to fit

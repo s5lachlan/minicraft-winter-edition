@@ -210,7 +210,10 @@ public class Level {
 			while (true) {
 				int x = random.nextInt(w);
 				int y = random.nextInt(h);
-				if (getTile(x, y) == Tiles.get("snow") && getTile(x, y + 1) == Tiles.get("ice") ) {
+				if (getTile(x, y - 1) == Tiles.get("snow") &&
+					getTile(x, y) == Tiles.get("snow") &&
+					getTile(x, y + 1) == Tiles.get("ice")
+				) {
 					add(new DeadSurvivor(), x, y, true);
 					break;
 				}

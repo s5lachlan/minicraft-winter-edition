@@ -278,10 +278,14 @@ public class WorldSelectDisplay extends Display {
 				File folder2 = new File(path);
 				folder2.mkdirs();
 				String[] files = folder2.list();
-				if (files != null && files.length > 0 && Arrays.stream(files).anyMatch(f -> f.endsWith(Save.extension))) {
+				// Save must have a Game.json with a valid version
+				if (files != null && files.length > 0 && Arrays.asList(files).contains("Game.json")) {
 					String name = file.getName();
-					worldNames.add(name);
-					worldVersions.add(new Load(name, false).getWorldVersion());
+					Version worldVersion = new Load(name, false).getWorldVersion();
+					if (worldVersion.isValid()) {
+						worldNames.add(name);
+						worldVersions.add(worldVersion);
+					}
 				}
 			}
 		}

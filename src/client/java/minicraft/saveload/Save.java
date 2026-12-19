@@ -27,6 +27,7 @@ import minicraft.entity.mob.Player;
 import minicraft.entity.mob.Sheep;
 import minicraft.entity.particle.Particle;
 import minicraft.entity.particle.TextParticle;
+import minicraft.gfx.Color;
 import minicraft.gfx.Point;
 import minicraft.item.Inventory;
 import minicraft.item.Item;
@@ -53,6 +54,7 @@ import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -65,7 +67,9 @@ public class Save {
 	// Used to indent the .json files
 	private static final int indent = 4;
 
-	public static String extension = ".miniwintersave";
+	public static String dataExtension = ".data";
+	public static String tilesExtension = ".tiles";
+
 
 	List<String> data;
 
@@ -75,7 +79,6 @@ public class Save {
 	 */
 	private Save(File worldFolder) {
 		data = new ArrayList<>();
-
 
 		if (worldFolder.getParent().equals("saves")) {
 			String worldName = worldFolder.getName();
@@ -107,7 +110,6 @@ public class Save {
 		writeGame("Game");
 		writeWorld("Level");
 		writePlayer("Player", Game.player);
-		writeInventory("Inventory", Game.player);
 		writeEntities("Entities");
 
 		WorldSelectDisplay.updateWorlds();
@@ -162,7 +164,6 @@ public class Save {
 		this(new File(Game.gameDir + "/saves/" + WorldSelectDisplay.getWorldName() + "/"));
 		if (writePlayer) {
 			writePlayer("Player", player);
-			writeInventory("Inventory", player);
 		}
 	}
 
@@ -211,19 +212,24 @@ public class Save {
 	}
 
 	private void writeGame(String filename) {
-		data.add(String.valueOf(Game.VERSION));
-		data.add(String.valueOf(World.getWorldSeed()));
-		data.add(Settings.getIdx("mode") + (Game.isMode("minicraft.settings.mode.score") ? ";" + Updater.scoreTime + ";" + Settings.get("scoretime") : ""));
-		data.add(String.valueOf(Updater.tickCount));
-		data.add(String.valueOf(Updater.gameTime));
-		/// Difficulty removed. Was Settings.getIdx("diff"). Index 5.
-		data.add(String.valueOf(2));
+		String mode = Settings.getIdx("mode") + (Game.isMode("minicraft.settings.mode.score") ? ";" + Updater.scoreTime + ";" + Settings.get("scoretime") : "");
+		JSONObject json = new JSONObject();
 
-		data.add(String.valueOf(AirWizard.beaten));
-		data.add(String.valueOf(Settings.get("quests")));
-		data.add(String.valueOf(Settings.get("tutorials")));
-		data.add(String.valueOf(ObsidianKnight.beaten));
-		writeToFile(location + filename + extension, data);
+		json.put("Version",Game.VERSION);
+		json.put("Seed",World.getWorldSeed());
+		json.put("Mode",mode);
+		json.put("TickCount",Updater.tickCount);
+		json.put("GameTime",Updater.gameTime);
+		json.put("AirWizardBeaten",AirWizard.beaten);
+		json.put("ObsidianKnightBeaten",ObsidianKnight.beaten);
+		json.put("Quests",Settings.get("quests"));
+		json.put("Tutorials",Settings.get("tutorials"));
+		// Save json
+		try {
+			writeJSONToFile(location + filename + ".json", json.toString(indent));
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
 	}
 
 	private void writePrefs() {
@@ -285,7 +291,7 @@ public class Save {
 				}
 			}
 
-			writeToFile(location + filename + l + extension, data);
+			writeToFile(location + filename + l + tilesExtension, data);
 		}
 
 		for (int l = 0; l < World.levels.length; l++) {
@@ -295,7 +301,7 @@ public class Save {
 				}
 			}
 
-			writeToFile(location + filename + l + "data" + extension, data);
+			writeToFile(location + filename + l + dataExtension, data);
 		}
 
 		{ // Advancements
@@ -305,10 +311,10 @@ public class Save {
 			AdvancementElement.saveRecipeUnlockingElements(fileObj);
 			QuestsDisplay.save(fileObj);
 			try {
-				writeJSONToFile(location + "advancements.json", fileObj.toString(4));
+				writeJSONToFile(location + "Advancements.json", fileObj.toString(4));
 			} catch (IOException e) {
 				e.printStackTrace();
-				Logging.SAVELOAD.error("Unable to write advancements.json.");
+				Logging.SAVELOAD.error("Unable to write Advancements.json.");
 			}
 		}
 
@@ -323,71 +329,79 @@ public class Save {
 				.put("lines", value)));
 			fileObj.put("signs", dataObj);
 			try {
-				writeJSONToFile(location + "signs.json", fileObj.toString(4));
+				writeJSONToFile(location + "Signs.json", fileObj.toString(4));
 			} catch (IOException e) {
 				e.printStackTrace();
-				Logging.SAVELOAD.error("Unable to write signs.json.");
+				Logging.SAVELOAD.error("Unable to write Signs.json.");
 			}
 		}
 	}
 
 	private void writePlayer(String filename, Player player) {
 		LoadingDisplay.setMessage("Player");
-		writePlayer(player, data);
-		writeToFile(location + filename + extension, data);
-	}
 
-	public static void writePlayer(Player player, List<String> data) {
-		data.clear();
-		data.add(String.valueOf(player.x));
-		data.add(String.valueOf(player.y));
-		data.add(String.valueOf(player.spawnx));
-		data.add(String.valueOf(player.spawny));
-		data.add(String.valueOf(player.health));
-		data.add(String.valueOf(player.extraHealth));
-		data.add(String.valueOf(player.hunger));
-		data.add(String.valueOf(player.armor));
-		data.add(String.valueOf(player.armorDamageBuffer));
-		data.add(String.valueOf(player.curArmor == null ? "NULL" : player.curArmor.getName()));
-		data.add(String.valueOf(player.getScore()));
-		data.add(String.valueOf(Game.currentLevel));
+		JSONObject
+			json = new JSONObject(),
+			position = new JSONObject(),
+			stats = new JSONObject(),
+			equipment = new JSONObject();
 
+		position.put("X",player.x);
+		position.put("Y",player.y);
+		position.put("SpawnX",player.spawnx);
+		position.put("SpawnY",player.spawny);
+		json.put("Position",position);
+
+		stats.put("Health",player.health);
+		stats.put("ExtraHealth",player.extraHealth);
+		stats.put("Hunger",player.hunger);
+		stats.put("Score",player.getScore());
+		stats.put("Level",Game.currentLevel);
+
+		// Potion effects
 		StringBuilder subdata = new StringBuilder("PotionEffects[");
 
-		for (java.util.Map.Entry<PotionType, Integer> potion : player.potioneffects.entrySet())
+		for (Map.Entry<PotionType, Integer> potion : player.potioneffects.entrySet())
 			subdata.append(potion.getKey()).append(";").append(potion.getValue()).append(":");
 
-		if (player.potioneffects.size() > 0)
+		if (!player.potioneffects.isEmpty())
 			subdata = new StringBuilder(subdata.substring(0, subdata.length() - (1)) + "]"); // Cuts off extra ":" and appends "]"
 		else subdata.append("]");
-		data.add(subdata.toString());
 
-		data.add(String.valueOf(player.shirtColor));
+		stats.put("PotionEffects",subdata.toString());
 
+		json.put("Stats",stats);
+
+		// Unlocked recipes
 		JSONObject unlockedRecipes = new JSONObject();
 		for (Recipe recipe : CraftingDisplay.getUnlockedRecipes()) {
 			JSONArray costs = new JSONArray();
 			recipe.getCosts().forEach((c, i) -> costs.put(c + "_" + i));
 			unlockedRecipes.put(recipe.getProduct().getName() + "_" + recipe.getAmount(), costs);
 		}
-		data.add(unlockedRecipes.toString());
-	}
 
-	private void writeInventory(String filename, Player player) {
-		writeInventory(player, data);
-		writeToFile(location + filename + extension, data);
-	}
+		json.put("UnlockedRecipes",unlockedRecipes);
 
-	public static void writeInventory(Player player, List<String> data) {
-		data.clear();
+		// Combined inventory in here
+		List<String> InventoryData = player.getInventory().getInventoryStringList();
 		if (player.activeItem != null) {
-			data.add(player.activeItem.getData());
+			InventoryData.add(player.activeItem.getData());
 		}
+		String inventory = String.join(",",InventoryData);
 
-		Inventory inventory = player.getInventory();
+		// Equipment
+		equipment.put("Armour",player.armor);
+		equipment.put("ShirtColour",player.shirtColor);
+		equipment.put("ArmourDamageBuffer",player.armorDamageBuffer);
+		equipment.put("CurrentArmour",player.curArmor == null ? "NULL" : player.curArmor.getName());
+		equipment.put("Inventory",inventory);
+		json.put("Equipment",equipment);
 
-		for (int i = 0; i < inventory.invSize(); i++) {
-			data.add(inventory.get(i).getData());
+		// Save json
+		try {
+			writeJSONToFile(location + filename + ".json", json.toString(indent));
+		} catch (IOException e) {
+			throw new RuntimeException(e);
 		}
 	}
 
@@ -401,7 +415,7 @@ public class Save {
 			}
 		}
 
-		writeToFile(location + filename + extension, data);
+		writeToFile(location + filename + dataExtension, data);
 	}
 
 	public static String writeEntity(Entity e, boolean isLocalSave) {

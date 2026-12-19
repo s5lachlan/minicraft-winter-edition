@@ -101,7 +101,8 @@ public class Load {
 
 	private String location = Game.gameDir;
 
-	private static final String extension = Save.extension;
+	private static final String dataExtension = Save.dataExtension;
+	private static final String tilesExtension = Save.tilesExtension;
 	private float percentInc;
 
 	private ArrayList<String> data;
@@ -123,9 +124,13 @@ public class Load {
 	}
 
 	public Load(String worldname, boolean loadGame) {
-		loadFromFile(location + "/saves/" + worldname + "/Game" + extension);
-		if (data.get(0).contains(".")) worldVer = new Version(data.get(0));
-		if (worldVer == null) worldVer = new Version("1.0.0");
+		try {
+			JSONObject json = new JSONObject(loadFromFile(location + "/saves/" + worldname + "/Game.json", false));
+			worldVer = new Version(json.has("Version") ? json.getString("Version") : "Unknown",false); // Gets the world version
+		} catch (JSONException | IOException ex) {
+			ex.printStackTrace();
+			worldVer = new Version("Unknown");
+		}
 
 		if (!loadGame) return;
 
@@ -139,7 +144,6 @@ public class Load {
 		loadGame("Game"); // More of the version will be determined here
 		loadWorld("Level");
 		loadEntities("Entities");
-		loadInventory("Inventory", Game.player.getInventory());
 		loadPlayer("Player", Game.player);
 
 		if (deathChest != null && deathChest.getInventory().invSize() > 0) {
@@ -223,7 +227,7 @@ public class Load {
 
 		if (filename.contains("Level")) {
 			try {
-				total = Load.loadFromFile(filename.substring(0, filename.lastIndexOf("/") + 7) + "data" + extension, true);
+				total = Load.loadFromFile(filename.substring(0, filename.lastIndexOf("/") + 7) + dataExtension, true);
 				extradata.addAll(Arrays.asList(total.split(",")));
 			} catch (IOException ex) {
 				ex.printStackTrace();
@@ -305,30 +309,24 @@ public class Load {
 	}
 
 	private void loadGame(String filename) {
-		// Load game pops information from the data variable.
-		// The index of what it popped are in the number of data.remove calls
+		try {
+			JSONObject json = new JSONObject(loadFromFile(location + filename + ".json", false));
+			worldVer = new Version(json.getString("Version")); // Sets the world version
 
-		loadFromFile(location + filename + extension);
+			World.setWorldSeed(json.getLong("Seed")); // Sets the world's seed
+			loadMode(json.getString("Mode")); // Sets the gamemode
 
-		worldVer = new Version(data.remove(0)); // Gets the world version
+			Updater.setTime(json.getInt("TickCount")); // Sets the tick count
+			Updater.gameTime = json.getInt("GameTime"); // Sets the game time
+			Updater.pastDay1 = Updater.gameTime > (Updater.dayLength + 200);  // Sets if the game has passed Day 1
 
-		World.setWorldSeed(Long.parseLong(data.remove(0)));
+			AirWizard.beaten = json.getBoolean("AirWizardBeaten");
 
-		loadMode(data.remove(0));
-
-		Updater.setTime(Integer.parseInt(data.remove(0)));
-
-		Updater.gameTime = Integer.parseInt(data.remove(0));
-		Updater.pastDay1 = Updater.gameTime > 65000;
-
-		// Get difficulty just do nothing with it
-		data.remove(0);
-
-		AirWizard.beaten = Boolean.parseBoolean(data.remove(0));
-
-		Settings.set("quests", Boolean.parseBoolean(data.remove(0)));
-		Settings.set("tutorials", Boolean.parseBoolean(data.remove(0)));
-
+			Settings.set("quests", json.getBoolean("Quests"));
+			Settings.set("tutorials",json.getBoolean("Tutorials"));
+		} catch (JSONException | IOException ex) {
+			throw new RuntimeException(ex);
+		}
 	}
 
 	private void loadMode(String modedata) {
@@ -422,7 +420,7 @@ public class Load {
 		for (int l = World.maxLevelDepth; l >= World.minLevelDepth; l--) {
 			LoadingDisplay.setMessage(Level.getDepthString(l), false);
 			int lvlidx = World.lvlIdx(l);
-			loadFromFile(location + filename + lvlidx + extension);
+			loadFromFile(location + filename + lvlidx + tilesExtension);
 
 			int lvlw = Integer.parseInt(data.get(0));
 			int lvlh = Integer.parseInt(data.get(1));
@@ -471,13 +469,13 @@ public class Load {
 
 			if (parent == null) continue;
 			/// confirm that there are stairs in all the places that should have stairs.
-			for (minicraft.gfx.Point p : parent.getMatchingTiles(Tiles.get("Stairs Down"))) {
+			for (Point p : parent.getMatchingTiles(Tiles.get("Stairs Down"))) {
 				if (curLevel.getTile(p.x, p.y) != Tiles.get("Stairs Up")) {
 					curLevel.printLevelLoc("INCONSISTENT STAIRS detected; placing stairsUp", p.x, p.y);
 					curLevel.setTile(p.x, p.y, Tiles.get("Stairs Up"));
 				}
 			}
-			for (minicraft.gfx.Point p : curLevel.getMatchingTiles(Tiles.get("Stairs Up"))) {
+			for (Point p : curLevel.getMatchingTiles(Tiles.get("Stairs Up"))) {
 				if (parent.getTile(p.x, p.y) != Tiles.get("Stairs Down")) {
 					parent.printLevelLoc("INCONSISTENT STAIRS detected; placing stairsDown", p.x, p.y);
 					parent.setTile(p.x, p.y, Tiles.get("Stairs Down"));
@@ -497,9 +495,9 @@ public class Load {
 		}
 
 		boolean advancementsLoadSucceeded = false;
-		if (new File(location + "advancements.json").exists()) {
+		if (new File(location + "Advancements.json").exists()) {
 			try {
-				JSONObject questsObj = new JSONObject(loadFromFile(location + "advancements.json", true));
+				JSONObject questsObj = new JSONObject(loadFromFile(location + "Advancements.json", true));
 				@SuppressWarnings("unused")
 				Version dataVersion = new Version(questsObj.getString("Version"));
 				TutorialDisplayHandler.load(questsObj);
@@ -507,10 +505,10 @@ public class Load {
 				QuestsDisplay.load(questsObj);
 				advancementsLoadSucceeded = true;
 			} catch (IOException e) {
-				Logging.SAVELOAD.error(e, "Unable to load advancements.json, loading default quests instead.");
+				Logging.SAVELOAD.error(e, "Unable to load Advancements.json, loading default quests instead.");
 			}
 		} else {
-			Logging.SAVELOAD.debug("advancements.json not found, loading default quests instead.");
+			Logging.SAVELOAD.debug("Advancements.json not found, loading default quests instead.");
 		}
 
 		if (!advancementsLoadSucceeded) {
@@ -520,9 +518,9 @@ public class Load {
 		}
 
 		boolean signsLoadSucceeded = false;
-		if (new File(location + "signs.json").exists()) {
+		if (new File(location + "Signs.json").exists()) {
 			try {
-				JSONObject fileObj = new JSONObject(loadFromFile(location + "signs.json", true));
+				JSONObject fileObj = new JSONObject(loadFromFile(location + "Signs.json", true));
 				@SuppressWarnings("unused")
 				Version dataVersion = new Version(fileObj.getString("Version"));
 				JSONArray dataObj = fileObj.getJSONArray("signs");
@@ -538,10 +536,10 @@ public class Load {
 				SignDisplay.loadSignTexts(signTexts);
 				signsLoadSucceeded = true;
 			} catch (IOException e) {
-				Logging.SAVELOAD.error(e, "Unable to load signs.json, reset sign data instead.");
+				Logging.SAVELOAD.error(e, "Unable to load Signs.json, reset sign data instead.");
 			}
 		} else {
-			Logging.SAVELOAD.debug("signs.json not found, reset sign data instead.");
+			Logging.SAVELOAD.debug("Signs.json not found, reset sign data instead.");
 		}
 
 		if (!signsLoadSucceeded) {
@@ -556,68 +554,73 @@ public class Load {
 
 	public void loadPlayer(String filename, Player player) {
 		LoadingDisplay.setMessage("Player");
-		loadFromFile(location + filename + extension);
-		loadPlayer(player, data);
-	}
+		try {
+			JSONObject json = new JSONObject(loadFromFile(location + filename + ".json", false));
 
-	public void loadPlayer(Player player, List<String> origData) {
-		List<String> data = new ArrayList<>(origData);
-		player.x = Integer.parseInt(data.remove(0));
-		player.y = Integer.parseInt(data.remove(0));
-		player.spawnx = Integer.parseInt(data.remove(0));
-		player.spawny = Integer.parseInt(data.remove(0));
-		player.health = Integer.parseInt(data.remove(0));
-		player.extraHealth = Integer.parseInt(data.remove(0));
-		player.hunger = Integer.parseInt(data.remove(0));
-		player.armor = Integer.parseInt(data.remove(0));
+			// Stats
+			player.x = json.getJSONObject("Position").getInt("X");
+			player.y = json.getJSONObject("Position").getInt("Y");
+			player.spawnx = json.getJSONObject("Position").getInt("SpawnX");
+			player.spawny = json.getJSONObject("Position").getInt("SpawnY");
+			player.health = json.getJSONObject("Stats").getInt("Health");
+			player.extraHealth = json.getJSONObject("Stats").getInt("ExtraHealth");
+			player.hunger = json.getJSONObject("Stats").getInt("Hunger");
+			player.setScore(json.getJSONObject("Stats").getInt("Score"));
+			Game.currentLevel = json.getJSONObject("Stats").getInt("Level");
 
-		player.armorDamageBuffer = Integer.parseInt(data.remove(0));
-		player.curArmor = (ArmorItem) Items.get(data.remove(0), true);
+			// Equipment
+			player.shirtColor = json.getJSONObject("Equipment").getInt("ShirtColour");
+			player.armor = json.getJSONObject("Equipment").getInt("Armour");
+			player.armorDamageBuffer = json.getJSONObject("Equipment").getInt("ArmourDamageBuffer");
+			player.curArmor = (ArmorItem) Items.get(json.getJSONObject("Equipment").getString("CurrentArmour"), true);
 
-		player.setScore(Integer.parseInt(data.remove(0)));
+			ArrayList<String> inventoryList = new ArrayList<String>(
+				Arrays.asList(
+					json.getJSONObject("Equipment").getString("Inventory").split(",")
+				)
+			);
 
-		Game.currentLevel = Integer.parseInt(data.remove(0));
-		Level level = World.levels[Game.currentLevel];
-		if (!player.isRemoved())
-			player.remove(); // Removes the user player from the level, in case they would be added twice.
-		if (level != null)
-			level.add(player);
-		else
-			Logging.SAVELOAD.trace("Game level to add player {} to is null.", player);
+			// Inventory
+			deathChest = new DeathChest();
+			loadInventory(player.getInventory(),inventoryList);
 
-		String potioneffects = data.remove(0);
-		if (!potioneffects.equals("PotionEffects[]")) {
-			String[] effects = potioneffects.replace("PotionEffects[", "").replace("]", "").split(":");
+			// Potion Effects
+			String potioneffects = json.getJSONObject("Stats").getString("PotionEffects");
+			if (!potioneffects.equals("PotionEffects[]")) {
+				String[] effects = potioneffects.replace("PotionEffects[", "").replace("]", "").split(":");
 
-			for (String s : effects) {
-				String[] effect = s.split(";");
-				PotionType pName = Enum.valueOf(PotionType.class, effect[0]);
-				PotionItem.applyPotion(player, pName, Integer.parseInt(effect[1]));
-			}
-		}
-
-		player.shirtColor = Integer.parseInt(data.remove(0));
-
-		// Loading unlocked recipes.
-		ArrayList<Recipe> recipes = new ArrayList<>();
-		JSONObject unlockedRecipes = new JSONObject(data.remove(0));
-		for (String key : unlockedRecipes.keySet()) {
-			JSONArray costsJson = unlockedRecipes.getJSONArray(key);
-			String[] costs = new String[costsJson.length()];
-			for (int j = 0; j < costsJson.length(); j++) {
-				costs[j] = costsJson.getString(j);
+				for (String s : effects) {
+					String[] effect = s.split(";");
+					PotionType pName = Enum.valueOf(PotionType.class, effect[0]);
+					PotionItem.applyPotion(player, pName, Integer.parseInt(effect[1]));
+				}
 			}
 
-			recipes.add(new Recipe(key, costs));
+			// Unlocked recipes
+			ArrayList<Recipe> recipes = new ArrayList<>();
+			JSONObject unlockedRecipes = json.getJSONObject("UnlockedRecipes");
+			for (String key : unlockedRecipes.keySet()) {
+				JSONArray costsJson = unlockedRecipes.getJSONArray(key);
+				String[] costs = new String[costsJson.length()];
+				for (int j = 0; j < costsJson.length(); j++) {
+					costs[j] = costsJson.getString(j);
+				}
+
+				recipes.add(new Recipe(key, costs));
+			}
+
+			Level level = World.levels[Game.currentLevel];
+			if (!player.isRemoved())
+				player.remove(); // Removes the user player from the level, in case they would be added twice.
+			if (level != null)
+				level.add(player);
+			else
+				Logging.SAVELOAD.trace("Game level to add player {} to is null.", player);
+
+			CraftingDisplay.loadUnlockedRecipes(recipes);
+		} catch (JSONException | IOException ex) {
+			throw new RuntimeException(ex);
 		}
-
-		CraftingDisplay.loadUnlockedRecipes(recipes);
-	}
-
-	public void loadInventory(String filename, Inventory inventory) {
-		deathChest = new DeathChest();
-		loadFromFile(location + filename + extension);
-		loadInventory(inventory, data);
 	}
 
 	public void loadInventory(Inventory inventory, List<String> data) {
@@ -644,7 +647,7 @@ public class Load {
 
 	private void loadEntities(String filename) {
 		LoadingDisplay.setMessage("minicraft.displays.loading.message.entities");
-		loadFromFile(location + filename + extension);
+		loadFromFile(location + filename + dataExtension);
 
 		for (int i = 0; i < World.levels.length; i++) {
 			World.levels[i].clearEntities();

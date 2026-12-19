@@ -11,7 +11,7 @@ public class Version implements Comparable<Version> {
 		this(version, true);
 	}
 
-	private Version(String version, boolean printError) {
+	public Version(String version, boolean printError) {
 		String[] nums = version.split("\\.");
 		try {
 			if (nums.length > 0) make = Integer.parseInt(nums[0]);

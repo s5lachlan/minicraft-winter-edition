@@ -76,26 +76,6 @@ public class FileHandler extends Game {
 
 			File testFile = new File(gameDir);
 			testFile.mkdirs();
-
-			File oldFolder = new File(saveDir + "/.playminicraft/mods/Minicraft Plus");
-			if (oldFolder.exists()) {
-				try {
-					copyFolderContents(oldFolder.toPath(), testFile.toPath(), RENAME_COPY, true);
-				} catch (IOException e) {
-					CrashHandler.errorHandle(e);
-				}
-			}
-
-			if (OS.contains("mac")) {
-				oldFolder = new File(saveDir + "/.playminicraft");
-				if (oldFolder.exists()) {
-					try {
-						copyFolderContents(oldFolder.toPath(), testFile.toPath(), RENAME_COPY, true);
-					} catch (IOException e) {
-						CrashHandler.errorHandle(e);
-					}
-				}
-			}
 		}
 	}
 
@@ -122,6 +102,7 @@ public class FileHandler extends Game {
 
 	public static void copyFolderContents(Path origFolder, Path newFolder, int ifExisting, boolean deleteOriginal) throws IOException {
 		// I can determine the local folder structure with origFolder.relativize(file), then use newFolder.resolve(relative).
+
 		Logging.RESOURCEHANDLER.info("Copying contents of folder " + origFolder + " to new folder " + newFolder);
 
 		Files.walkFileTree(origFolder, new FileVisitor<Path>() {
@@ -135,7 +116,7 @@ public class FileHandler extends Game {
 						do {
 							newFilename += "(Old)";
 						} while (new File(newFilename).exists());
-						newFilename += Save.extension;
+						newFilename += ".backup";
 					}
 				}
 
