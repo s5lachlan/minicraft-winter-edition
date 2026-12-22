@@ -48,12 +48,18 @@
 - [X] Remove world themes
 - [ ] Make dead/dormant trees
 - [ ] Add main menu music
-- [ ] Add a frozen corpse that when interacted with, you get to read a survivor's log. One on each map.
+- [X] Add a frozen corpse that when interacted with, you get to read a survivor's log. One on each map.
 - [ ] Small island mode? Special infinite tree that drops acorns to make more infinite trees, tiny island
       surrounded by ice, goal is to increase the size of the island. Maybe for a diff minicraft mod ig.
 - [ ] Custom Logo utilizing the original font
+- [ ] The playminicraft folder needs an image or an icon inside for my file browser to look nice
+- [ ] World saves could have screenshots, perhaps from the last save, showing where you left off
 - [ ] Add a recipe that allows you to combine pebbles to make a sharp flint and then craft the adze with that
 - [ ] Each "level" should have a mini boss you are required to defeat before advancing to the next.
+
+Adze:
+- Needs reworking to be like how an actual adze is
+- Need to add sharp rocks which you make by crushing pebbles against rocks and hoping it succeeds and doesn't fracture.
 
 Migrations:
 - New world versions should be handled with migrations, if loading an old world version, go to the migration class and apply the migrations to the world, upgrading it in a easier step rather than having loads of version checks in saving and loading.

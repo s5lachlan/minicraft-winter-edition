@@ -115,10 +115,4 @@ public final class MyUtils {
 		} catch (InterruptedException ignored) {
 		}
 	}
-
-	@Deprecated
-	/** @deprecated Multiplayer removed. */
-	public static <T> T fromNetworkStatus(T offline, T client, T server) {
-		return offline;
-	}
 }

@@ -4,7 +4,7 @@
 
 Minicraft+ Winter Edition is a modification of Minicraft+ Revived, with the goal of making the game feel colder and more harsh. The base of this project is Minicraft+ which is an overhaul mod of Minicraft, a game made by Markus Persson, better known as **Notch** in the Ludum Dare 22 contest.
 
-My primary inspirations for creating this mod are Don't Starve and a game on the Minecraft Diamondfire server called "The Northern Reaches" which was a game about surviving in the cold harsh winter.
+My primary inspirations for creating this mod are Don't Starve and a game on the Minecraft Diamondfire server called ["The Northern Reaches"](https://www.youtube.com/watch?v=jVWoMGKw8xk) which was a game about surviving in the cold harsh winter. I aim to create something like The Northern Reaches but with an objective, some way of beating the game rather than endless survival.
 
 Check the [releases](https://github.com/s5lachlan/minicraft-winter-edition/releases) page to download the latest
 version, or older versions.
