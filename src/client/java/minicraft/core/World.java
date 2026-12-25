@@ -10,7 +10,6 @@ import minicraft.screen.AchievementsDisplay;
 import minicraft.screen.CraftingDisplay;
 import minicraft.screen.LoadingDisplay;
 import minicraft.screen.PlayerDeathDisplay;
-import minicraft.screen.QuestsDisplay;
 import minicraft.screen.SignDisplay;
 import minicraft.screen.TutorialDisplayHandler;
 import minicraft.screen.WorldGenDisplay;
@@ -155,7 +154,6 @@ public class World extends Game {
 			Updater.pastDay1 = false;
 			player.findStartPos(level, seed); // Finds the start level for the player
 			level.add(player);
-			QuestsDisplay.resetGameQuests();
 			CraftingDisplay.resetRecipeUnlocks();
 			TutorialDisplayHandler.reset(true);
 			AdvancementElement.resetRecipeUnlockingElements();

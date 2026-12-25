@@ -55,7 +55,6 @@ import minicraft.network.Network;
 import minicraft.screen.AchievementsDisplay;
 import minicraft.screen.CraftingDisplay;
 import minicraft.screen.LoadingDisplay;
-import minicraft.screen.QuestsDisplay;
 import minicraft.screen.ResourcePackDisplay;
 import minicraft.screen.SignDisplay;
 import minicraft.screen.SkinDisplay;
@@ -307,9 +306,6 @@ public class Load {
 			Updater.pastDay1 = Updater.gameTime > (Updater.dayLength + 200);  // Sets if the game has passed Day 1
 
 			AirWizard.beaten = json.getBoolean("AirWizardBeaten");
-
-			Settings.set("quests", json.getBoolean("Quests"));
-			Settings.set("tutorials",json.getBoolean("Tutorials"));
 		} catch (JSONException | IOException ex) {
 			throw new RuntimeException(ex);
 		}
@@ -345,7 +341,7 @@ public class Load {
 		Settings.set("sound", json.getBoolean("sound"));
 		Settings.set("autosave", json.getBoolean("autosave"));
 		Settings.set("fps", json.getInt("fps"));
-		Settings.set("showquests", json.optBoolean("showquests", true));
+
 		if (json.has("hwa")) Settings.set("hwa", json.getBoolean("hwa")); // Default should have been configured
 
 		if (partialLoad) return; // Partial loading only loads basic settings.
@@ -434,7 +430,7 @@ public class Load {
 					}
 
 					// Tiles are read in an ord
-					loadTile(worldVer, map, x, y, tilename, extradata.get(tileidx));
+					loadTile(map, x, y, tilename, extradata.get(tileidx));
 				}
 			}
 
@@ -469,17 +465,12 @@ public class Load {
 			}
 		}
 
-		LoadingDisplay.setMessage("minicraft.displays.loading.message.quests");
-
 		boolean advancementsLoadSucceeded = false;
 		if (new File(location + "Advancements.json").exists()) {
 			try {
-				JSONObject questsObj = new JSONObject(loadFromFile(location + "Advancements.json", true));
-				@SuppressWarnings("unused")
-				Version dataVersion = new Version(questsObj.getString("Version"));
-				TutorialDisplayHandler.load(questsObj);
-				AdvancementElement.loadRecipeUnlockingElements(questsObj);
-				QuestsDisplay.load(questsObj);
+				JSONObject advancementsObj = new JSONObject(loadFromFile(location + "Advancements.json", true));
+				TutorialDisplayHandler.reset(false);
+				AdvancementElement.loadRecipeUnlockingElements(advancementsObj);
 				advancementsLoadSucceeded = true;
 			} catch (IOException e) {
 				Logging.SAVELOAD.error(e, "Unable to load Advancements.json, loading default quests instead.");
@@ -491,8 +482,8 @@ public class Load {
 		if (!advancementsLoadSucceeded) {
 			TutorialDisplayHandler.reset(false);
 			AdvancementElement.resetRecipeUnlockingElements();
-			QuestsDisplay.resetGameQuests();
 		}
+
 
 		boolean signsLoadSucceeded = false;
 		if (new File(location + "Signs.json").exists()) {
@@ -524,7 +515,7 @@ public class Load {
 		}
 	}
 
-	public static void loadTile(Version worldVer, ChunkManager map, int x, int y, String tileName, String tileData) {
+	public static void loadTile(ChunkManager map, int x, int y, String tileName, String tileData) {
 		short data = Short.parseShort(tileData);
 		map.setTile(x, y, Tiles.get(tileName), data);
 	}
@@ -551,15 +542,19 @@ public class Load {
 			player.armorDamageBuffer = json.getJSONObject("Equipment").getInt("ArmourDamageBuffer");
 			player.curArmor = (ArmorItem) Items.get(json.getJSONObject("Equipment").getString("CurrentArmour"), true);
 
-			ArrayList<String> inventoryList = new ArrayList<String>(
-				Arrays.asList(
-					json.getJSONObject("Equipment").getString("Inventory").split(",")
-				)
-			);
-
 			// Inventory
+			if (!json.getJSONObject("Equipment").getString("Inventory").isEmpty()) {
+				ArrayList<String> inventoryList = new ArrayList<>(
+					Arrays.asList(
+						json.getJSONObject("Equipment").getString("Inventory").split(",")
+					)
+				);
+				loadInventory(player.getInventory(),inventoryList);
+			} else {
+				player.getInventory().clearInv();
+			}
+
 			deathChest = new DeathChest();
-			loadInventory(player.getInventory(),inventoryList);
 
 			// Potion Effects
 			String potioneffects = json.getJSONObject("Stats").getString("PotionEffects");
@@ -604,7 +599,7 @@ public class Load {
 		inventory.clearInv();
 
 		for (String item : data) {
-			if (item.length() == 0) {
+			if (item.isEmpty()) {
 				Logging.SAVELOAD.error("loadInventory: Item in data list is \"\", skipping item");
 				continue;
 			}

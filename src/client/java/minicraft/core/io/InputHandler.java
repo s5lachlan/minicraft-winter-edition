@@ -140,13 +140,13 @@ public class InputHandler implements KeyListener {
 		keymap.put("MOVE-LEFT", "LEFT|A");
 		keymap.put("MOVE-RIGHT", "RIGHT|D");
 
-		keymap.put("CURSOR-UP", "UP");
-		keymap.put("CURSOR-DOWN", "DOWN");
-		keymap.put("CURSOR-LEFT", "LEFT");
-		keymap.put("CURSOR-RIGHT", "RIGHT");
+		keymap.put("CURSOR-UP", "UP|W");
+		keymap.put("CURSOR-DOWN", "DOWN|S");
+		keymap.put("CURSOR-LEFT", "LEFT|A");
+		keymap.put("CURSOR-RIGHT", "RIGHT|D");
 
-		keymap.put("SELECT", "ENTER");
-		keymap.put("EXIT", "ESCAPE");
+		keymap.put("SELECT", "ENTER|SPACE");
+		keymap.put("EXIT", "ESCAPE|Q");
 
 		keymap.put("QUICKSAVE", "R"); // Saves the game while still playing
 
@@ -171,7 +171,7 @@ public class InputHandler implements KeyListener {
 		keymap.put("EXPANDQUESTDISPLAY", "L"); // Expands the quest display
 		keymap.put("TOGGLEHUD", "F1"); // Toggle HUD
 		keymap.put("SCREENSHOT", "F2"); // To make screenshot
-		keymap.put("INFO", "SHIFT-I"); // Toggle player stats display
+		keymap.put("INFO", "I"); // Toggle player stats display
 
 		keymap.put("FULLSCREEN", "F11");
 	}

@@ -24,36 +24,6 @@ public class OptionsWorldDisplay extends Display {
 
 		List<ListEntry> entries = getEntries();
 
-		if (TutorialDisplayHandler.inTutorial()) {
-			entries.add(new SelectEntry("minicraft.displays.options_world.skip_current_tutorial", () -> {
-				TutorialDisplayHandler.skipCurrent();
-				Game.exitDisplay();
-			}));
-			entries.add(new BlankEntry());
-			entries.add(new SelectEntry("minicraft.displays.options_world.turn_off_tutorials", () -> {
-				ArrayList<PopupDisplay.PopupActionCallback> callbacks = new ArrayList<>();
-				callbacks.add(new PopupDisplay.PopupActionCallback("select", popup -> {
-					TutorialDisplayHandler.turnOffTutorials();
-					Executors.newCachedThreadPool().submit(() -> {
-						Game.exitDisplay();
-						try {
-							Thread.sleep(50);
-						} catch (InterruptedException ignored) {
-						}
-						Game.exitDisplay();
-					});
-					return true;
-				}));
-
-				Game.setDisplay(new PopupDisplay(new PopupDisplay.PopupConfig("minicraft.display.popup.title_confirm", callbacks, 4), StringEntry.useLines(Color.RED,
-					"minicraft.displays.options_world.off_tutorials_confirm_popup", "minicraft.display.popup.enter_confirm", "minicraft.display.popup.escape_cancel")));
-			}));
-		}
-
-		if (TutorialDisplayHandler.inQuests()) {
-			entries.add(4, Settings.getEntry("showquests"));
-		}
-
 		menus = new Menu[] {
 			new Menu.Builder(false, 6, RelPos.LEFT, entries)
 				.setTitle("minicraft.displays.options_world")

@@ -45,8 +45,6 @@ public class TitleDisplay extends Display {
 					else Game.setDisplay(new WorldGenDisplay());
 				}),
 				new SelectEntry("minicraft.display.options_display", () -> Game.setDisplay(new OptionsMainMenuDisplay())),
-				new SelectEntry("minicraft.displays.skin", () -> Game.setDisplay(new SkinDisplay())),
-				new SelectEntry("minicraft.displays.achievements", () -> Game.setDisplay(new AchievementsDisplay())),
 				new SelectEntry("minicraft.displays.title.help", () ->
 					Game.setDisplay(new Display(true, new Menu.Builder(false, 1, RelPos.CENTER,
 						new BlankEntry(),

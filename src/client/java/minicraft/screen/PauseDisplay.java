@@ -29,12 +29,8 @@ public class PauseDisplay extends Display {
 				Sound.unpauseMusic();
 				Game.setDisplay(null);
 			}),
-			new SelectEntry("minicraft.display.options_display", () -> Game.setDisplay(new OptionsWorldDisplay())),
-			new SelectEntry("minicraft.displays.achievements", () -> Game.setDisplay(new AchievementsDisplay()))
+			new SelectEntry("minicraft.display.options_display", () -> Game.setDisplay(new OptionsWorldDisplay()))
 		));
-
-		if (TutorialDisplayHandler.inQuests())
-			entries.add(new SelectEntry("minicraft.displays.quests", () -> Game.setDisplay(new QuestsDisplay())));
 
 		entries.add(new SelectEntry("minicraft.displays.pause.save", () -> {
 			Game.setDisplay(null);
@@ -80,6 +76,8 @@ public class PauseDisplay extends Display {
 		super.tick(input);
 		if (input.inputPressed("pause")) {
 			Game.exitDisplay();
+			Sound.unpauseMusic();
+		} else if (input.inputPressed("exit")) {
 			Sound.unpauseMusic();
 		}
 	}

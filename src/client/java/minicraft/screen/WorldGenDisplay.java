@@ -188,8 +188,6 @@ public class WorldGenDisplay extends Display {
 
 				Settings.getEntry("size"),
 				Settings.getEntry("type"),
-				Settings.getEntry("quests"),
-				Settings.getEntry("tutorials"),
 				worldSeed
 			)
 				.setDisplayLength(5)

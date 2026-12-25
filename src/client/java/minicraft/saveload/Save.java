@@ -33,7 +33,6 @@ import minicraft.item.Recipe;
 import minicraft.screen.AchievementsDisplay;
 import minicraft.screen.CraftingDisplay;
 import minicraft.screen.LoadingDisplay;
-import minicraft.screen.QuestsDisplay;
 import minicraft.screen.ResourcePackDisplay;
 import minicraft.screen.SignDisplay;
 import minicraft.screen.SkinDisplay;
@@ -217,8 +216,6 @@ public class Save {
 		json.put("GameTime",Updater.gameTime);
 		json.put("AirWizardBeaten",AirWizard.beaten);
 		json.put("ObsidianKnightBeaten",ObsidianKnight.beaten);
-		json.put("Quests",Settings.get("quests"));
-		json.put("Tutorials",Settings.get("tutorials"));
 		// Save json
 		try {
 			writeJSONToFile(location + filename + ".json", json.toString(indent));
@@ -238,7 +235,6 @@ public class Save {
 		json.put("skin", String.valueOf(SkinDisplay.getSelectedSkin()));
 		json.put("keymap", new JSONArray(Game.input.getKeyPrefs()));
 		json.put("resourcePacks", new JSONArray(ResourcePackDisplay.getLoadedPacks()));
-		json.put("showquests", String.valueOf(Settings.get("showquests")));
 		json.put("hwa", String.valueOf(Settings.get("hwa")));
 
 		// Save json
@@ -299,9 +295,7 @@ public class Save {
 		{ // Advancements
 			JSONObject fileObj = new JSONObject();
 			fileObj.put("Version", Game.VERSION.toString());
-			TutorialDisplayHandler.save(fileObj);
 			AdvancementElement.saveRecipeUnlockingElements(fileObj);
-			QuestsDisplay.save(fileObj);
 			try {
 				writeJSONToFile(location + "Advancements.json", fileObj.toString(4));
 			} catch (IOException e) {

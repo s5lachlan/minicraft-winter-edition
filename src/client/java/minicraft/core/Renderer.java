@@ -2,7 +2,6 @@ package minicraft.core;
 
 import minicraft.core.CrashHandler.ErrorInfo;
 import minicraft.core.io.Localization;
-import minicraft.core.io.Settings;
 import minicraft.entity.furniture.Bed;
 import minicraft.entity.mob.AirWizard;
 import minicraft.entity.mob.ObsidianKnight;
@@ -14,7 +13,6 @@ import minicraft.gfx.Ellipsis.SmoothEllipsis;
 import minicraft.gfx.Font;
 import minicraft.gfx.FontStyle;
 import minicraft.gfx.MinicraftImage;
-import minicraft.gfx.Point;
 import minicraft.gfx.Screen;
 import minicraft.gfx.SpriteLinker;
 import minicraft.gfx.SpriteLinker.LinkedSprite;
@@ -26,32 +24,20 @@ import minicraft.item.ToolType;
 import minicraft.item.WateringCanItem;
 import minicraft.level.Level;
 import minicraft.screen.LoadingDisplay;
-import minicraft.screen.Menu;
-import minicraft.screen.QuestsDisplay;
 import minicraft.screen.RelPos;
 import minicraft.screen.SignDisplayMenu;
 import minicraft.screen.TutorialDisplayHandler;
-import minicraft.screen.entry.ListEntry;
-import minicraft.screen.entry.StringEntry;
 import minicraft.util.Logging;
-import minicraft.util.Quest;
-import minicraft.util.Quest.QuestSeries;
-
 import javax.imageio.ImageIO;
-
 import java.awt.Canvas;
 import java.awt.Graphics2D;
-import java.awt.geom.AffineTransform;
-import java.awt.image.AffineTransformOp;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
-import java.awt.image.DataBufferInt;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -427,7 +413,6 @@ public class Renderer extends Game {
 		}
 
 		TutorialDisplayHandler.render(screen);
-		renderQuestsDisplay();
 		if (signDisplayMenu != null) signDisplayMenu.render(screen);
 		renderDebugInfo();
 	}
@@ -462,39 +447,6 @@ public class Renderer extends Game {
 		}
 
 		Font.drawCentered(title, screen, y + 8, Color.WHITE);
-	}
-
-	private static void renderQuestsDisplay() {
-		if (!TutorialDisplayHandler.inQuests()) return;
-		if (!(boolean) Settings.get("showquests")) return;
-
-		boolean expanding = Game.player.questExpanding > 0;
-		int length = expanding ? 5 : 2;
-		ArrayList<ListEntry> questsShown = new ArrayList<>();
-		HashSet<Quest> quests = QuestsDisplay.getDisplayableQuests();
-		for (Quest q : quests) {
-			QuestSeries series = q.getSeries();
-
-			questsShown.add(!expanding ?
-				new StringEntry(Localization.getLocalized(q.key), Color.WHITE, false) :
-				new StringEntry(q.shouldAllCriteriaBeCompleted() && q.getTotalNumCriteria() > 1 ?
-					String.format("%s (%d/%d)", Localization.getLocalized(series.key), q.getNumCriteriaCompleted(), q.getTotalNumCriteria()) :
-					Localization.getLocalized(series.key), Color.WHITE, false)
-			);
-
-			if (questsShown.size() >= length) break;
-		}
-
-		if (questsShown.size() > 0) {
-			potionRenderOffset = 9 + (Math.min(questsShown.size(), 3)) * 8 + 8 * 2;
-			new Menu.Builder(true, 0, RelPos.RIGHT, questsShown)
-				.setPositioning(new Point(Screen.w - 9, 9), RelPos.BOTTOM_LEFT)
-				.setTitle("Quests")
-				.createMenu()
-				.render(screen);
-		} else {
-			potionRenderOffset = 0;
-		}
 	}
 
 	private static void renderDebugInfo() {
